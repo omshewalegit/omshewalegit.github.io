@@ -58,6 +58,6 @@ for i,term in enumerate(vec.get_feature_names_out()):
         if abs(val)>=.043:row.extend([j,round(val*100)])
     vocab[term]=row
 data=json.dumps([stop,clf.classes_.tolist(),np.round(clf.intercept_,4).tolist(),vocab],separators=(',',':'))
-out=Path(__file__).resolve().parents[1]/'dist'/'intent.js'
+out=Path(__file__).resolve().parents[1]/'intent.js'
 out.write_text('// Generated from tools/train_intent.py. Local linear SVM, no external calls.\nwindow.orbitIntents='+data+';\n')
 print(len(pairs),'examples',len(vocab),'features',out.stat().st_size,'bytes')

@@ -1,5 +1,15 @@
 (() => {
   'use strict';
+  // Keep native anchor scrolling, including older links ending in #home.
+  // Other fragments identify sections or open the assistant and must survive.
+  function cleanHomeUrl() {
+    if (location.hash === '#home' && /^https?:$/.test(location.protocol)) {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+  }
+  addEventListener('hashchange', cleanHomeUrl);
+  addEventListener('pageshow', cleanHomeUrl);
+
   const pick = id => document.getElementById(id);
   const menu = pick('menu');
   const nav = pick('mainnav');
