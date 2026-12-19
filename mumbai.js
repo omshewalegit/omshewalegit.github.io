@@ -21,15 +21,23 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const clamp = n => Math.max(0, Math.min(1, n));
   const tau = Math.PI * 2;
+  // Run the sea and reflected light a little faster than the road traffic.
+  const waterSpeed = 1.25;
 
   let surface = null, started = false, pixels = 0, rows = 600;
   let slow = 0, budget = 3840;
+  function drawWater() {
+    const time = elapsed * waterSpeed;
+    if (surface) surface(time, Math.min(pixels, budget));
+    else reflections(time);
+  }
+
   // With a dedicated water pass the lighting canvas needs only the
   // 272 rows of traffic. The simpler renderer also uses it for glints.
   function fitLights() {
     if (!visible || document.hidden) return;
     pixels = plane.getBoundingClientRect().width * (window.devicePixelRatio || 1);
-    if (surface) surface(elapsed,Math.min(pixels,budget));
+    if (surface) drawWater();
     if (!frame) return;
     const unit = surface ? 96 : 64;
     rows = surface ? 272 : 600;
@@ -166,8 +174,7 @@
     ctx.clearRect(0,256,1536,rows);
     ctx.globalCompositeOperation = 'lighter';
     traffic(elapsed);
-    if (surface) surface(elapsed,Math.min(pixels,budget));
-    else reflections(elapsed);
+    drawWater();
   }
   function sync() {
     prepareWater();
