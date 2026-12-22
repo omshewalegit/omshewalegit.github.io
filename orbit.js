@@ -173,7 +173,7 @@
    const path={
     gatekeeper:['MySQL','Kafka','Gateway','Redis'],mailcraft:['Gmail','Spring Boot','Gemini','Draft'],
     lexguard:['PDF','LangGraph','Groq','Report'],'nep-generate':['Courses','Scoring','DEAP','Export'],
-    resumint:['Editor','Spring AI','Revision','MySQL'],pidilite:['Files','Qdrant','Llama 3','Reply']
+    resumint:['Story','AI draft','Review','PDF'],pidilite:['Files','Qdrant','Llama 3','Reply']
    };
    path[a.id].forEach((name,i)=>{if(i)stages.append(icon('arr'));stages.append(el('span','',name));});
    box.append(stages);
@@ -241,7 +241,7 @@
  const deck=[
   ['gatekeeper','Atlas hits its API limit. Nova shares the gateway. How do you keep Nova online?',['One global request counter','Counters keyed by tenant, route and IP','Pause every route for a minute'],1,'Each key has its own window. A burst from Atlas cannot drain Nova’s allowance.'],
   ['lexguard','The simplifier fails after a risky clause is found. What should the reader see?',['A blank report','An invented plain-English summary','The original assessment and a warning'],2,'Keeping the assessment lets a reviewer inspect the evidence and see what is missing.'],
-  ['resumint','A user restores v1 while v3 is current. Which action keeps every draft?',['Create v4 from v1','Replace v3 with v1','Delete v2 and v3'],0,'The restore creates a new revision. The original three stay available.'],
+  ['resumint','What lets ResuMint switch layouts without asking you to enter your details again?',['One structured draft','A second AI request','Five saved PDFs'],0,'Each React template renders the same reviewed data.'],
   ['nep-generate','The room is empty, but the lecturer is teaching elsewhere. Can the solver place the class here?',['Yes, the room is free','No, it creates a faculty clash','Only if the room is bigger'],1,'Faculty, rooms and student groups must all be available. A free room is only one check.'],
   ['mailcraft','Gemini returns a draft. Who decides whether to send the email?',['The writer in Gmail','The model','A scheduled backend task'],0,'MailCraft places the draft in the reply box. The writer can edit it or discard it.'],
   ['pidilite','An employee needs the current travel policy. What should happen before Llama 3 answers?',['Generate the answer first','Send every document to the model','Retrieve relevant passages with metadata filters'],2,'Qdrant finds related passages. Filters help keep unrelated policies out of the context.'],

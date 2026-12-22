@@ -19,7 +19,7 @@ button:active:not(:disabled),.button:active{translate:0 1px}
 a.skip{position:fixed;z-index:100;left:2%;top:-120px;background:#fff;color:#000;padding:14px}
 .skip:focus{top:10px}
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid #ffffff10}
-.bar,.bar nav,.contact-link,.actions,.button,.social,.social a,.location,.heading,.switches,.switches button,.text-link,.chip,.sources,.panel-header,.panel-header span,.reset,.modes,.quota,.lab-actions,.more-work,.inline-choice,.version-buttons,.contact-row,.address,footer .wrap,#tool-title{display:flex;align-items:center}
+.bar,.bar nav,.contact-link,.actions,.button,.social,.social a,.location,.heading,.switches,.switches button,.text-link,.chip,.sources,.panel-header,.panel-header span,.reset,.modes,.quota,.lab-actions,.more-work,.inline-choice,.contact-row,.address,footer .wrap,#tool-title{display:flex;align-items:center}
 .bar{display:grid;grid-template-columns:1fr auto 1fr;height:var(--head);gap:30px}
 .brand{display:grid;align-items:center;width:max-content;padding:8px 0;min-height:44px}
 .brand img{width:56px;height:auto}
@@ -136,8 +136,8 @@ h3{font-size:clamp(2.35rem,3.8vw,4.25rem);font-weight:560;letter-spacing:-.05em;
 .reset .icon{color:inherit;width:18px}
 .panel-body{padding:clamp(22px,2.25vw,34px)}
 .panel-body button,.panel-body select{min-height:44px}
-.modes,.lex-steps,.version-buttons{border-radius:10px;background:#0b0c0d;padding:4px;gap:4px;border:1px solid #2a2a2e}
-.modes button,.version-buttons button,.lex-steps button{flex:1 0 auto;padding:6px 12px;color:#bbbcc2;font-size:.875rem;font-weight:510;border-radius:7px}
+.modes,.lex-steps{border-radius:10px;background:#0b0c0d;padding:4px;gap:4px;border:1px solid #2a2a2e}
+.modes button,.lex-steps button{flex:1 0 auto;padding:6px 12px;color:#bbbcc2;font-size:.875rem;font-weight:510;border-radius:7px}
 .panel-body [aria-pressed=true]{background:#2a2b30;color:white;box-shadow:inset 0 0 0 1px #fff1}
 .panel-body [aria-pressed=false]:hover{color:#ff9967;background:#211c19}
 .inputs{display:grid;grid-template-columns:1fr 1.6fr;gap:16px}
@@ -154,7 +154,7 @@ select:hover{border-color:#707177}
 .lab-actions button{flex:1}
 .device-panel .button{padding:12px 16px;min-height:46px;font-size:.9375rem;border-radius:8px}
 #publish .explain{margin:0 0 24px}
-#publish .button,.versions .button{width:100%}
+#publish .button{width:100%}
 .log,.paper{margin-top:22px;padding:19px 20px;border-radius:10px;background:#0b0c0e;border:1px solid #2b2c30;line-height:1.6}
 .log strong,.paper span{font:400 .875rem/1.4 var(--mono);color:#ff9764}
 .log p,.paper p{color:#d1d2d6;margin-top:6px}
@@ -168,9 +168,6 @@ select:hover{border-color:#707177}
 blockquote{font-size:clamp(1.125rem,1.4vw,1.5rem);font-weight:460;letter-spacing:-.021em;line-height:1.6;border-left:2px solid var(--tangerine);padding-left:18px}
 .lex-steps{display:grid;grid-template-columns:repeat(3,1fr);margin:26px 0 0}
 .lex-steps [aria-pressed=true]{color:#ffa073}
-.version-buttons{overflow:auto;scrollbar-width:thin;scroll-padding-inline:6px}
-.version-buttons button:focus-visible{outline-offset:-3px}
-.versions .paper{margin:24px 0;min-height:145px}
 .more-work{padding:24px 0 0;border-top:1px solid var(--line);gap:12px 5vw;flex-wrap:wrap}
 .more-work p{color:var(--muted)}
 .more-work a{font-size:1rem;gap:10px}
@@ -373,7 +370,7 @@ footer a{font-size:.875rem}
  .panel-header .mono{gap:9px;letter-spacing:.04em}
  .panel-body{padding:17px}
  .device-panel{border-radius:14px}
- .modes button,.lex-steps button,.version-buttons button{font-size:.8125rem;padding:7px}
+ .modes button,.lex-steps button{font-size:.8125rem;padding:7px}
  .inputs,.lab-actions{gap:9px}
  select{font-size:1rem;padding:8px 5px}
  .quota{font-size:.75rem;gap:7px;margin:15px 0}

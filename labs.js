@@ -111,9 +111,9 @@
       return stamp;
     }
     let solid=[],printing=[],soft=[],hits=[],data=new Float32Array(100000),index=0;
-    function begin(){
+    function begin(resetInk=false){
       solid=[];printing=[];soft=[];hits=[];
-      if(textures.size>48){textures.clear();surface.height=n;sx=sy=1;row=0;dirty=true;}
+      if(resetInk||textures.size>48){textures.clear();surface.height=n;sx=sy=1;row=0;dirty=true;}
     }
     const shade=(c,nx,ny,nz,brightness,m)=>{
       const v=rgb(c);
@@ -736,56 +736,226 @@
       shine(lecture,0,0,-19,220,tone,.35,178);
       if(t>.8)hit(at(lecture,0,0,12),129,109,s.index);
     }
-    function resume(root,s,prev,t){
-      const selected=s.index,n=s.roles.length,colors=[orange,blue,violet];
-      const labels=['Backend','Full-stack','Data'];
-      const k=s.action==='restore'?smooth(t*1.28):smooth(t);
-      const center=s.action==='restore'?s.index:mix(prev.index,s.index,k);
-      const base=ground(root,0,-113,0);
-      shine(base,0,0,-4,700,'#000000',.9,300);
-      box(base,556,129,15,metal,21,5);
-      box(at(base,0,0,10),544,115,9,ink,18,2);
-      const offset=i=>{
-        const anchor=clamp(center,1,n-2);
-        return (i-anchor)*193;
+    // ResuMint. The chip, workstation and paper racks are pickable solid objects.
+    // Only the ink on their faces is a texture. Camera, light and hit tests share transforms.
+    function resume(root,s,prev,t,clock){
+      const d=s.draft, layout=s.template, turn=s.index===2, ready=s.index===3;
+      const phase=clock*.001, f=smooth(t), pulse=(1+sin(phase*3))*.5;
+      const flow=s.action==='generate'?smooth(t):1;
+      const teal='#49e2cb', steel='#586075', white='#fffdf7';
+      const name=d.name||'Your name';
+      const small=(p,k)=>{for(let n=0;n<9;n++)p[n]*=k;return p;};
+      const tint=['#24283b','#3264c4','#183144','#155fa5','#db6422'];
+      const drawText=(c,v,x,y,size,weight,col,w,align='left',family='Inter')=>{
+        c.fillStyle=col;c.textAlign=align;c.textBaseline='middle';
+        c.font=weight+' '+size+'px '+family+', sans-serif';
+        // Avoid squeezing an entire paragraph onto a miniature screen.
+        const limit=w*1.12;
+        if(c.measureText(v).width>limit){
+          let end=Math.min(v.length,Math.ceil(3*w/size));
+          while(end>1&&c.measureText(v.slice(0,end)+'…').width>limit)end--;
+          v=v.slice(0,end).trimEnd()+'…';
+        }
+        c.fillText(v,x,y,w);
       };
-      for(let j=0;j<3;j++)line(base,193*(j-1),0,165,4,metal,15);
-      for(let i=max(0,Math.floor(center)-2);i<=min(n-1,Math.ceil(center)+2);i++){
-        const x=offset(i);
-        if(abs(x)>305)continue;
-        const focus=max(0,1-abs(i-center));
-        const role=s.roles[i],c=colors[role];
-        const copy=s.action==='restore'&&i===selected?1-k:0;
-        const y=2+focus*11+13*sin(copy*PI);
-        const doc=assemble(at(root,x*(1-copy)+copy*offset(prev.index),y,focus*54-40+copy*80,
-          -.07,-x*.00185+copy*.45,-x*.00052),i%3);
-        const rim=focus>.55?c:metal;
-        box(at(doc,0,0,-7),171,217,12,rim,11,3);
-        sheet(doc,160,207,focus>.6?pearl:'#dadce8');
-        const f=at(doc,0,0,2.2);
-        box(at(f,0,70,0),158,55,.8,focus>.55?c:'#abb0c1',3,.2,1);
-        disk(at(f,-52,70,1),15,1,ink,0,1);
-        text(at(f,-52,70,2),'v'+(i+1),24,20,pearl);
-        text(at(f,19,70,1),labels[role],100,23,ink,740);
-        const contents=['Spring Boot','React + Java','SQL'];
-        text(at(f,0,19,1),contents[role],124,20,'#202331');
-        for(let lineNo=0;lineNo<3;lineNo++){
-          const width=124-((role+lineNo)%3)*17;
-          line(f,-62+width/2,-5-12*lineNo,width,4,'#757984');
+      function paperPrint(c,w,h,i){
+        const accent=tint[i],dark='#172332';
+        const fill=(x,y,width,height,color)=>{c.fillStyle=color;c.fillRect(x,y,width,height);};
+        const type=(v,x,y,size,color,width,align)=>drawText(c,v,x,y,size,700,color,width,align,i===0?'Georgia':'Inter');
+        fill(0,0,w,h,white);
+        const split=i===2,mid=i===0||i===4;
+        if(split){
+          fill(0,0,58,h,accent);
+          c.beginPath();c.arc(29,33,18,0,TAU);c.fillStyle='#65dacb';c.fill();
+          type(name.split(' ').map(p=>p[0]).join('').slice(0,2),29,34,14,accent,33,'center');
+        }else if(i===1||i===3)fill(0,0,w,5,accent);
+        const x=split?67:13;
+        type(name,mid?w/2:x,26,split?17:21,dark,w-x-9,mid?'center':'left');
+        type(d.role,mid?w/2:x,44,10,accent,w-x-9,mid?'center':'left');
+        fill(x,56,w-x-10,1.6,i===0?dark:'#bbc4cf');
+        const body=(key,value,x,y,width,color,fg=dark)=>{
+          type(key.toUpperCase(),x,y,10,color,width);
+          if(!value)return;
+          drawText(c,value,x,y+15,8.5,530,fg,width);
+          for(let j=0;j<2;j++)fill(x,y+24+7*j,width*(j?.63:.96),2.4,fg===white?'#91b4bf':'#adb6c4');
+        };
+        const info=[['Summary',d.summary],['Experience',d.experience],['Projects',d.project],['Education',d.education],['Skills',d.skills.join(' · ')]].filter(v=>v[1]);
+        if(i===4)fill(15,69,1.5,138,'#e7b497');
+        if(i===3)fill(101,66,1,132,'#c0d3ea');
+        let a=0,b=0;
+        for(const [key,value] of info){
+          const side=(split||i===3)&&(key==='Education'||key==='Skills');
+          if(side){
+            body(key,value,split?6:109,72+b++*52,split?46:51,split?'#78e0d5':accent,split?white:dark);
+          }else if(a<3){
+            const y=73+a++*51;
+            if(i===4){c.beginPath();c.arc(16,y,3.8,0,TAU);c.fillStyle=accent;c.fill();}
+            body(key,value,i===4?25:x,y,i===3?79:i===4?132:w-x-12,accent);
+          }
         }
-        for(let tag=0;tag<3;tag++)box(at(f,-44+44*tag,-53,1),38,13,.9,c,3,0,1);
-        line(f,0,-76,122,3,'#9e9da2');
-        if(i===n-1){
-          const seal=at(f,59,-79,5);
-          disk(seal,20,4,ink,1);check(at(seal,0,0,4),22,mint);
+      }
+      function document3D(doc,i,selected=true){
+        const margin=selected?orange:metal;
+        box(at(doc,0,0,-7),184,235,11,margin,8,2.4);
+        for(let j=2;j>=0;j--)box(at(doc,j*1.4,j*1.8,-j*2),177,228,2,j?'#bdc3cf':white,4,.7,1);
+        print(at(doc,0,0,1.15),174,225,'cv'+i,(c,w,h)=>paperPrint(c,w,h,i));
+        if(selected){
+          shine(doc,0,0,-14,345,orange,.32,348);
+          const seal=at(doc,74,-93,7,0,-.1,.08);
+          disk(seal,20,6,ink,2);
+          ring(at(seal,0,0,3.4),18,1,ready?teal:orange,2,1);
+          check(at(seal,0,0,5),19,ready?teal:orange);
         }
-        hit(at(f,0,0,6),165,213,i);
-        if(focus>.02){
-          const glowColor=colors[role];
-          line(base,x,0,163,6,glowColor,16);
-          shine(base,x,0,18,291,glowColor,.65*focus,185);
-          shine(doc,0,0,-19,310,glowColor,.24*focus,322);
+        hit(at(doc,0,0,3),181,230,i);
+      }
+      function streak(x,y,z,r,color){
+        disk(at(root,x,y,z),r,3,ivory,0,1,10);
+        shine(root,x,y,z+2,r*11,color,.85);
+      }
+      function desk(x,r,c){
+        const base=ground(root,x,-108,0);
+        // Elliptical metal base with inset emitter.
+        for(let n=3;n<6;n++)base[n]*=.68;
+        plinth(base,r,c);
+        ring(at(base,0,0,25),r-17,1,c,1,1,.6,1.45);
+      }
+      function workstation(){
+        const frame=assemble(at(root,-223,2,0,-.17,.28,.035),0);
+        const accent=s.index===1?teal:blue;
+        desk(-222,99,accent);
+        box(at(frame,0,-76,-10),46,43,12,steel,6,2);
+        box(at(frame,0,-90,-9),101,7,52,silver,3,1);
+        box(frame,217,156,16,steel,14,4);
+        box(at(frame,0,0,7),212,151,5,'#131b29',12,2);
+        const face=at(frame,0,0,10);
+        print(face,198,137,'input'+s.index,(c,w,h)=>{
+          const shade=c.createLinearGradient(0,0,w,h);
+          shade.addColorStop(0,'#253047');shade.addColorStop(1,'#10131e');c.fillStyle=shade;c.fillRect(0,0,w,h);
+          for(let j=0;j<3;j++){c.beginPath();c.arc(12+j*10,11,2.7,0,TAU);c.fillStyle=[red,honey,teal][j];c.fill();}
+          c.fillStyle='#414959';c.fillRect(0,22,w,1);
+          if(s.index===1){
+            for(const [j,v] of [name,d.skills.join(', '),d.project||d.experience||d.summary||d.education].entries()){
+              const y=30+j*35;
+              c.fillStyle='#26394a';c.beginPath();c.roundRect(9,y,w-18,28,5);c.fill();
+              drawText(c,v||'—',18,y+14,13,580,white,137);
+              if(v)drawText(c,'✓',166,y+14,16,700,teal,17);
+            }
+          }else{
+            c.beginPath();c.arc(30,50,17,0,TAU);c.fillStyle='#84c3ff';c.fill();
+            drawText(c,name[0],30,51,19,780,'#102341',24,'center');
+            drawText(c,name,56,49,18,680,white,132);
+            drawText(c,d.role||'Your story',13,82,13,550,'#c3d4ed',171);
+            for(let i=0;i<3;i++){c.fillStyle=i===2?accent:'#73819c';c.fillRect(13,98+10*i,[163,141,79][i],3.4);}
+          }
+        });
+        line(face,0,-73,31,1.7,accent);
+        const keys=ground(root,-223,-80,45,.23);
+        box(keys,159,44,5,silver,5,1.5);
+        print(at(keys,0,0,2.6),150,39,'rm-keys',c=>{
+          c.fillStyle=ink;
+          for(let i=0;i<14;i++)for(let j=0;j<4;j++)c.fillRect(i*10.8,j*8,9.3,6.5);
+          c.fillRect(41,32,64,6);
+        });
+        shine(face,0,0,-25,325,accent,.2,247);
+        hit(face,216,156,'draft');
+      }
+      function processor(){
+        const a=phase*1.1;
+        desk(0,69,orange);
+        const q=assemble(at(root,0,8+sin(a*2)*3,7,-.15,-.25+sin(a)*.13+TAU*(flow-1),-.13),1);
+        shine(q,0,0,-34,279,orange,.5);
+        for(const z of [-14,0,14]){
+          box(at(q,0,0,z),98,98,12,steel,15,3);
+          box(at(q,0,0,z+6),93,93,3,orange,13,1,1);
         }
+        for(let i=0;i<4;i++){
+          const edge=at(q,0,0,0,0,0,i*PI/2);
+          for(let j=-2;j<=2;j++)box(at(edge,53,j*13,0),11,5,8,honey,1,1);
+        }
+        box(at(q,0,0,22),87,87,5,coal,11,2);
+        spark(at(q,-7,-5,26),27,orange);
+        spark(at(q,18,18,26),11,honey);
+        shine(q,0,0,28,130,orange,.28+.12*pulse);
+        hit(at(q,0,0,27),114,114,'draft');
+        const orbit=at(root,0,10,7,-1.13,.23,.53);
+        ring(orbit,83,1.5,'#ff924b',1.35,1,a,4.85);
+        const bead=at(orbit,83*cos(a),83*sin(a),0);
+        disk(bead,4,4,honey,1,1);
+        shine(bead,0,0,4,42,orange,.79);
+        for(const sign of [-1,1]){
+          for(let j=-1;j<=1;j++){
+            const y=5+j*15;
+            const x=sign*(sign<0?93:106);
+            const w=sign<0?62:88;
+            line(root,x,y,w,1.5,'#964528',-2);
+            const u=(phase*.67+(.5+j)*.26+(sign===1?.5:0))%1;
+            streak(x+(u-.5)*w,y,0,2.9,orange);
+          }
+        }
+        if(flow<1){
+          const x=mix(-212,225,flow);
+          for(let j=-2;j<=2;j++)streak(x-abs(j)*12,16+sin(flow*PI)*32+j*14,57,4,orange);
+        }
+      }
+      if(!turn&&!ready){
+        workstation();processor();desk(224,98,orange);
+        const lift=sin(flow*PI);
+        const q=assemble(at(root,224,17+lift*13+sin(phase*1.5+2)*2,-6,-.17,-.31+.07*sin(phase),-.075+lift*.13),2);
+        document3D(small(q,.90),layout);
+        if(lift>.01){
+          const scan=at(q,0,100-200*flow,17);
+          line(scan,0,0,190,3,orange);
+          shine(scan,0,0,2,250,orange,.85,80);
+        }
+        label(at(root,-222,-113,86),s.index===1?'Your edits':'Your story',156,'#b7d8ff');
+        label(at(root,0,-113,86),'Spring AI',148,'#ffae77');
+        label(at(root,224,-113,86),'Resume',148,white);
+      }else if(turn){
+        const base=ground(root,0,-99,0);
+        shine(base,0,0,3,775,orange,.42,227);
+        box(base,628,138,14,metal,23,5);
+        box(at(base,0,0,7),611,124,5,ink,16,2);
+        line(base,0,-48,173,3.5,orange,10);
+        const delta=prev.index===2?(layout-prev.template+7)%5-2:0;
+        const opening=prev.index!==2?1-f:0;
+        // The five faces travel on an ellipse. The front one rises from the rack.
+        for(let i=0;i<5;i++){
+          const a=(TAU*(i-layout+delta*(1-f))/5+5*PI)%TAU-PI;
+          const front=(cos(a)+1)/2, power=front**5;
+          const x=sin(a*.5)*270*smooth((PI-abs(a))/.62);
+          const z=front*139-106;
+          const y=-4+34*power-24*opening;
+          const model=at(root,x*(1-opening*.75),y,z,-.15,-.52*sin(a),-.08*sin(a));
+          document3D(small(model,(.64+.30*power)*(1-opening*.31)),i,i===layout);
+        }
+        const plaque=at(root,0,-106,77,-.22);
+        box(plaque,174,32,6,metal,7,1.5);
+        box(at(plaque,0,0,3),170,28,3,ink,6,1);
+        text(at(plaque,0,0,5),s.layout,151,22,'#ffae77');
+      }else{
+        desk(0,122,orange);
+        const page=at(root,0,18+sin(phase*1.6)*2,8,-.19,.16+.095*sin(phase*1.2)+.6*(1-f),.04);
+        document3D(small(page,1.02),layout);
+        const left=at(root,-210-27*(1-f),0,-18,-.18,.27);
+        for(let i=0;i<3;i++){
+          const badge=at(left,0,58-i*57,0);
+          box(badge,171,43,9,metal,12,2);
+          box(at(badge,0,0,4),166,39,4,ink,10,1);
+          disk(at(badge,-63,0,7),11,2,teal,0,1);
+          check(at(badge,-63,0,9),12,ink);
+          text(at(badge,14,0,7),['Reviewed',s.layout,'PDF ready'][i],114,22,white,610);
+        }
+        desk(215,73,teal);
+        const tile=at(root,216+27*(1-f),5+6*sin(phase*1.8),0,-.14,-.38,-.11);
+        box(tile,116,142,20,silver,16,5);
+        box(at(tile,0,0,11),112,138,4,white,14,2,1);
+        const band=at(tile,-9,-22,16);
+        box(band,121,49,10,'#ed472f',8,2,.8);
+        text(at(band,0,0,6),'PDF',85,38,white,810);
+        const arrow=at(tile,0,32,15);
+        line(arrow,0,5,7,33,ink);
+        for(const sign of [-1,1])line(at(arrow,sign*8,-6,0,0,0,sign*.78),0,0,28,7,ink);
+        hit(at(tile,0,0,17),121,146,'pdf');
       }
     }
     return {foot,plinth,label,arch,laptop,kafka,database,signal,shield,sheet,spark,campus,tri,plane,rule,gatekeeper:gateway,mailcraft:mail,lexguard:legal,'nep-generate':schedule,resumint:resume};
@@ -824,11 +994,11 @@
         ['Export','page','Keep the best schedule found','The solver returns its best candidate. The React interface can export a program timetable as PDF or Excel. A perfect schedule is not guaranteed.']
       ],
       resumint:[
-        ['React','screen','Choose a draft','The editor lets the user work on a version for one role while retaining drafts for other jobs.'],
-        ['Security','secure','Verify ownership','Spring Security validates the token. Queries for drafts are restricted to the signed-in owner.'],
-        ['Spring AI','ai','Tailor one section','Spring AI connects to Groq to suggest edits for a specific job. A prompt-based match score is only an estimate.'],
-        ['Revision','page','Restore without overwriting','Opening an old draft lets the user see what changed. Restoring its contents creates a fresh version.'],
-        ['MySQL','sql','Save both changes together','The new revision and the pointer to the current version are written in one transaction. Earlier versions remain in the history.']
+        ['Story','screen','Describe your experience','Write about your education, projects and skills in ordinary language. You can also add a job posting to tailor the draft.'],
+        ['Spring AI','ai','Turn text into sections','Spring Boot sends the description and a prompt to Groq through Spring AI. The model returns structured resume data.'],
+        ['Review','grid','Check the draft','React fills in ten editable sections. Check claims and dates, add skills or remove a project before choosing a design.'],
+        ['Template','page','Choose a layout and export','Five templates render the same reviewed data. The browser print dialog can save the selected design as a PDF.'],
+        ['MySQL','sql','Keep your work','Saving creates a new resume at v1. Updating it stores a new snapshot. Spring Security and owner-scoped queries keep drafts separate.']
       ],
       pidilite:[
         ['Documents','page','Where does an answer start?','PilTantra+ uses enterprise documents such as HR policies, procedures and SharePoint resources. Follow a sample question about filing an expense.'],
@@ -1011,15 +1181,19 @@
     const orbitLimit=id==='gatekeeper' ? .58 : isSchedule ? .65 : .89;
     let progress=1;
     function scrollPose(){
-      if(!visible)return;
+      if(!visible && id!=='resumint')return;
       const r=canvas.getBoundingClientRect();
+      if(!visible && r.width && r.top<innerHeight && r.bottom>0){
+        visible=true;animate();
+      }
+      if(!visible)return;
       const p=reduced.matches || !document.documentElement.classList.contains('has-companion') ||
         dialog.open || panel.matches(':focus-within') || pressed ? 1 :
         clamp((innerHeight-r.top)/max(90,min(innerHeight*.32,r.height*.84)));
       if(progress!==p){progress=p;animate();}
     }
     let tilt=pitch0,yaw=0,active=false,requestId=0,state,previous,changeAt=0,last=0;
-    let g,draw,pressed,shapeDirty=true,first=true,visible=false;
+    let g,draw,pressed,shapeDirty=true,first=true,visible=false,resetInk=false;
     view.hidden=false;
     const animate=()=>{
       if(visible && !document.hidden && state && !requestId)requestId=requestAnimationFrame(render);
@@ -1035,28 +1209,32 @@
         first=false;
       }
       if(shapeDirty){
-        const w=Math.ceil(canvas.getBoundingClientRect().width*min(2,max(1.35,devicePixelRatio)));
+        const w=Math.ceil(canvas.getBoundingClientRect().width*min(2,max(id==='resumint'?1.8:1.35,devicePixelRatio)));
         if(!w)return;
         canvas.width=clamp(w,480,1620);
         canvas.height=Math.round(canvas.width*H/W);
         shapeDirty=false;
       }
-      const duration=id==='gatekeeper'?(state.sent>1?2380:1480):id==='mailcraft'?1150:740;
-      const p=reduced.matches||!active?1:clamp((now-changeAt)/duration);
+      const builder=id==='resumint';
+      const moving=builder && !reduced.matches && document.documentElement.classList.contains('has-companion');
+      const idle=moving && state.index!==2 && progress===1 && !pressed;
+      const duration=builder?(state.action==='generate'?1280:510):id==='gatekeeper'?(state.sent>1?2380:1480):id==='mailcraft'?1150:740;
+      const p=reduced.matches||!active||builder&&!moving?1:clamp((now-changeAt)/duration);
       const entering=1-smooth(progress);
-      if((p<1||entering>0)&&now-last<23){animate();return;}
+      if((p<1||entering>0||idle)&&now-last<(idle&&p===1?55:23)){animate();return;}
       last=now;
-      g.begin();
+      g.begin(resetInk);
+      resetInk=false;
       // Rotate all model parts about one world pivot, keeping depth and picks aligned.
       const angle=yaw+entering*.43, pitch=tilt+entering*.115;
       const camera=at(at(null,0,isSchedule?3:id==='gatekeeper'?4:1,0,pitch),0,0,0,0,angle);
       // Keep the whole model inside the frame as the user turns it.
       const scale=1-abs(angle)*.17-abs(pitch-pitch0)*.46;
       for(let i=0;i<9;i++)camera[i]*=scale;
-      reveal=progress;draw(camera,state,previous,p);reveal=1;
+      reveal=progress;draw(camera,state,previous,p,moving?now:0);reveal=1;
       g.paint();
-      if(p<1)animate();
-      else active=false;
+      if(p===1)active=false;
+      if(active||idle)animate();
     }
     article.addEventListener('modelchange',e=>{
       progress=1;
@@ -1064,6 +1242,13 @@
       state=e.detail;
       active=Boolean(state.sent||state.animate||(state.action&&state.action!=='reset'));
       changeAt=performance.now();
+      if(id==='resumint'){
+        // Retire obsolete text before drawing a new draft. Reuse the same
+        // texture atlas while animating, rotating and switching layouts.
+        if(JSON.stringify(state.draft)!==JSON.stringify(previous.draft))resetInk=true;
+        if(['change','save'].includes(state.action))active=false;
+        if(!visible)scrollPose();
+      }
       if(id==='gatekeeper')view.querySelector('.scene-caption span').textContent=state.mode==='traffic'?'Tap the gateway to send a request':'Tap the gateway to publish a route';
       if(id==='lexguard')view.querySelector('.scene-caption span').textContent=state.index===5?'Tap to restart the review':'Tap for the next step';
       animate();
@@ -1082,11 +1267,9 @@
           if(item!=null)panel.querySelectorAll('.timetable button')[item].click();
           else query('#fit-slot').click();
           break;
-        case 'resumint':{
-          const choices=query('.version-buttons');
-          choices.children[item??(state.index+1)%choices.childElementCount].click();
+        case 'resumint':
+          panel.dispatchEvent(new CustomEvent('resumepick',{detail:item??'next'}));
           break;
-        }
       }
     }
     function home(){progress=1;tilt=pitch0;yaw=0;animate();}
@@ -1119,8 +1302,13 @@
       if(!pressed||pressed.id!==e.pointerId)return;
       dragged=!!pressed.drag;
       pressed=null;
+      if(id==='resumint')animate();
     });
-    canvas.addEventListener('lostpointercapture',()=>{pressed=null;});
+    canvas.addEventListener('lostpointercapture',()=>{
+      if(!pressed)return;
+      pressed=null;
+      if(id==='resumint')animate();
+    });
     canvas.addEventListener('click',e=>{
       if(dragged&&e.detail){dragged=false;return;}
       const rect=canvas.getBoundingClientRect();
@@ -1131,10 +1319,11 @@
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();});
     canvas.addEventListener('webglcontextrestored',()=>{g=null;animate();});
     addEventListener('scroll',scrollPose,{passive:true});
-    new MutationObserver(scrollPose).observe(document.documentElement,{attributeFilter:['class']});
+    new MutationObserver(()=>{scrollPose();if(id==='resumint')animate();}).observe(document.documentElement,{attributeFilter:['class']});
     new ResizeObserver(()=>{shapeDirty=true;scrollPose();animate();}).observe(canvas);
-    new IntersectionObserver(([entry])=>{
-      visible=entry.isIntersecting;
+    // A direct project link can queue both the initial and the scrolled position.
+    new IntersectionObserver(entries=>{
+      visible=entries.at(-1).isIntersecting;
       if(visible){scrollPose();animate();}
       else {cancelAnimationFrame(requestId);requestId=0;}
     },{rootMargin:'70px 0px'}).observe(canvas);

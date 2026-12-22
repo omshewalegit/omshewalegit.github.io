@@ -169,7 +169,7 @@
   mailcraft:['One message, two audiences','Try a Friendly draft for a teammate and a Formal draft for a client.','Both replies confirm the same meeting. The voice changes with the audience.'],
   lexguard:['Find the renewal risk','Which review stage tells you how serious the 90-day notice period is? Choose that stage.','The risk assessment flags the cost of an extra year. The summary explains how to avoid it.'],
   'nep-generate':['Move the lecture','Resolve the Room A clash without moving the two-hour practical. Pick a different time or a different room.','The lecture has a free room. The practical still has both Monday slots.'],
-  resumint:['Keep every draft','Restore the full-stack version as a new revision. Keep the data version available.','The full-stack draft is current. The data draft still exists in the history.']
+  resumint:['From story to resume','Generate the sample draft, add a skill and preview it with the Sidebar template.','Your new skill made it into the Sidebar resume. Try another template to see the same details in a different layout.']
  };
  for(const article of document.querySelectorAll('.project')){
   const [title,body,win]=challenges[article.id];
@@ -212,7 +212,11 @@
      done=seen.size===2;break;
     case 'lexguard':done=s.index===3;break;
     case 'nep-generate':done=!s.conflict;break;
-    case 'resumint':done=s.action==='restore'&&s.roles.at(-1)===1;break;
+    case 'resumint':
+     done=s.index===3&&s.template===2&&s.addedSkill;
+     if(s.index>0)msg.textContent=!s.addedSkill?'Add a new skill in Review, then choose the Sidebar template.':
+       s.template===2?'Open Preview resume to see the skill in your layout.':'Select Sidebar in Template, then preview your resume.';
+     break;
    }
    if(!done)return;
    heading.textContent='✓ Challenge complete';msg.textContent=win;repeat.hidden=false;task.classList.add('won');

@@ -878,7 +878,7 @@
       if(place!=='header'||document.querySelector('dialog[open]'))return;
       const result=e.detail;
       if(result.outcome==='429'||result.outcome==='405'||result.outcome==='404'||result.conflict&&result.animate)react('curious');
-      else if(result.outcome==='published'||result.action==='restore'||result.index===5&&article.id==='lexguard'||result.room&&result.animate&&!result.conflict)react('thumb');
+      else if(result.outcome==='published'||result.action==='export'||result.index===5&&article.id==='lexguard'||result.room&&result.animate&&!result.conflict)react('thumb');
     });
   }
   window.addEventListener('pointermove',e=>{

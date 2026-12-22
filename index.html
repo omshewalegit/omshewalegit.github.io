@@ -21,25 +21,27 @@
  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
  <link rel="preload" href="assets/Inter.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="assets/orbit.webp" as="image">
- <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="style.css?v=rm1">
  <link rel="stylesheet" href="experience.css">
  <link rel="stylesheet" href="studio.css">
- <link rel="stylesheet" href="labs.css">
+ <link rel="stylesheet" href="labs.css?v=rm1">
  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Om Madhukar Shewale","alternateName":"Om Shewale","url":"https://omshewalegit.github.io/","description":"Java Backend & Full-Stack Developer and final-year B.Tech student at VJTI, Mumbai.","knowsAbout":["Java","Spring Boot","Distributed systems","React","Machine learning"],"affiliation":{"@type":"CollegeOrUniversity","name":"Veermata Jijabai Technological Institute"},"sameAs":["https://github.com/omshewalegit","https://www.linkedin.com/in/om-shewale-041a1931a/","https://leetcode.com/u/Om_Shewale/","https://www.instagram.com/omi.oyee/"]}}</script>
  <script defer src="portfolio.js"></script>
- <script defer src="labs.js"></script>
- <script defer src="systems.js"></script>
+ <script defer src="labs.js?v=rm1"></script>
+ <script defer src="systems.js?v=rm1"></script>
+ <script defer src="resumint.js?v=rm1"></script>
  <script defer src="experience.js"></script>
- <script defer src="studio.js"></script>
+ <script defer src="studio.js?v=rm1"></script>
  <script defer src="motion.js"></script>
  <script defer src="intent.js"></script>
- <script defer src="engine.js"></script>
- <script defer src="orbit.js"></script>
- <script defer src="notebook.js"></script>
+ <script defer src="engine.js?v=rm1"></script>
+ <script defer src="orbit.js?v=rm1"></script>
+ <script defer src="notebook.js?v=rm1"></script>
  <script defer src="mumbai.js?v=2"></script>
  <noscript><style>.device-panel,#menu,#copy-email,.caption{display:none}.project{grid-template-columns:1fr}.chip{pointer-events:none}header{position:relative}@media(max-width:940px){.bar{height:auto;padding:10px 0;grid-template-columns:1fr auto}.bar nav{display:flex;position:static;grid-column:1/-1;grid-row:2;padding:0;gap:16px;flex-wrap:wrap;box-shadow:none}.bar nav a{font-size:.875rem}}</style></noscript>
  <link rel="stylesheet" href="next.css">
  <link rel="stylesheet" href="orbit.css">
+ <link rel="stylesheet" href="resumint.css?v=rm1">
 </head>
 <body>
 <svg width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -134,7 +136,7 @@
      <button class="chip" type="button" data-project="ResuMint" data-note="An owner-scoped repository query prevents users from loading someone else’s resume." aria-haspopup="dialog"><img src="assets/spring.svg" width="23" height="23" alt="">Spring Data JPA</button>
      <button class="chip" type="button" data-project="ResuMint" data-note="Hibernate maps resumes and their version history to related MySQL records." aria-haspopup="dialog"><img src="assets/hibernate.svg" width="23" height="23" alt="">Hibernate</button>
      <button class="chip" type="button" data-project="MailCraft" data-note="The extension and web app use the same endpoint for generating a reply." aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#api"/></svg>REST APIs</button>
-     <button class="chip" type="button" data-project="ResuMint" data-note="The editor updates a formatted preview as the user edits each section of a resume." aria-haspopup="dialog"><img src="assets/react.svg" width="23" height="23" alt="">React</button>
+     <button class="chip" type="button" data-project="ResuMint" data-note="React turns the AI draft into an editable form and renders the reviewed data in five layouts." aria-haspopup="dialog"><img src="assets/react.svg" width="23" height="23" alt="">React</button>
      <button class="chip" type="button" data-project="ResuMint" data-note="Spring Security checks signed tokens on incoming requests before loading user data." aria-haspopup="dialog"><img src="assets/jsonwebtokens.svg" width="23" height="23" alt="">JWT authentication</button>
      <button class="chip" type="button" data-project="Gatekeeper" data-note="The management service checks a user’s role and tenant before permitting a route change." aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#shield"/></svg>Role-based access</button>
      <button class="chip" type="button" data-project="ResuMint" data-note="ChatClient sends task-specific prompts to Groq for drafting, rewriting and interview prep." aria-haspopup="dialog"><img src="assets/spring.svg" width="23" height="23" alt="">Spring AI</button>
@@ -381,32 +383,71 @@
    </article>
    <article class="project" id="resumint">
     <div class="project-text">
-     <p class="kind">Application architecture</p><h3>ResuMint</h3><p class="product">AI resume builder</p>
-     <p>ResuMint helps you tailor a resume to different jobs. Its AI suggests edits for each role, and the editor keeps a history of your drafts. Restoring an earlier draft creates a new version, so you can still get back to the one you sent.</p>
+     <p class="kind">AI resume builder</p><h3>ResuMint</h3><p class="product">Resume in minutes</p>
+     <p>Describe your work, education and projects in your own words. ResuMint uses AI to turn your story into an editable resume. Add a skill, rewrite a bullet or remove a section, then choose from five templates and export a PDF. Save it to your dashboard and each update creates a new version.</p>
      <p class="built">Java · Spring Boot · Spring AI · MySQL · React</p>
      <details class="fold"><summary>Architecture &amp; trade-offs</summary>
-      <h4>Ownership and history</h4><p>A Spring Security filter (OncePerRequestFilter) validates JWTs. BCrypt hashes passwords. Spring Data JPA queries are scoped to the owner. A transaction writes the revision and updates the current version together.</p>
-      <h4>Where AI fits</h4><p>Spring AI’s ChatClient connects to Groq for drafting, job-specific rewriting, section edits, role matching and interview preparation. The ATS-style score estimates fit using a prompt. It cannot predict an employer’s decision.</p>
+      <h4>From paragraph to form</h4><p>Spring AI sends your description and an optional job posting to Groq. React loads the structured response into a ten-section form. You can check the facts and edit the wording before choosing a layout.</p>
+      <h4>One draft, five layouts</h4><p>Each template renders the same data. Switching layouts keeps your edits. The browser’s print dialog lets you save the result as a PDF.</p>
+      <h4>Saving and updating</h4><p>Spring Security authenticates the user with a JWT. Spring Data JPA scopes queries to the owner. A new resume starts at v1. On update, one MySQL transaction saves a snapshot and advances the version number.</p>
+      <h4>Job fit and interview prep</h4><p>Separate prompts suggest improvements, compare a draft with a job posting and generate practice questions. The ATS score is an estimate. It cannot predict a hiring decision.</p>
      </details>
      <div class="sources"><img src="assets/github.svg" width="18" height="18" alt=""><a href="https://github.com/omshewalegit/ResuMint-Backend" target="_blank" rel="noopener noreferrer">Backend</a><a href="https://github.com/omshewalegit/ResuMint-Frontend" target="_blank" rel="noopener noreferrer">Frontend</a><a href="https://resu-mint-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">Web app</a></div>
     </div>
-    <div class="device-panel versions">
+    <div class="device-panel rm-panel">
      <div class="panel-header">
-      <span class="mono"><svg class="icon" aria-hidden="true"><use href="#orbit3d"/></svg>Resume history</span>
+      <span class="mono"><svg class="icon" aria-hidden="true"><use href="#orbit3d"/></svg>Resume builder</span>
       <div class="lab-tools">
-       <button type="button" class="reset" id="reset-versions" aria-label="Reset ResuMint demo" title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
+       <button type="button" class="reset" aria-label="Reset ResuMint demo" title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
        <button type="button" class="enlarge" title="Expand simulator" aria-label="Expand ResuMint simulator" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#fullview"/></svg></button>
       </div>
      </div>
      <div class="viewport" data-lab="resumint" hidden>
-      <canvas width="720" height="306" role="button" tabindex="0" aria-label="ResuMint 3D model. Activate to preview the next resume. Use left or right arrow keys to rotate and Home to reset the view."></canvas>
-      <div class="scene-caption"><span>Tap a resume to preview it</span><span><svg class="icon" aria-hidden="true"><use href="#rotateview"/></svg>Drag to rotate</span></div>
+      <canvas width="720" height="306" role="button" tabindex="0" aria-label="Build a sample resume in 3D"></canvas>
+      <div class="scene-caption"><span>Tap the AI chip to build a draft</span><span><svg class="icon" aria-hidden="true"><use href="#rotateview"/></svg>Drag to rotate</span></div>
      </div>
      <div class="panel-body">
-      <div class="version-buttons" role="group" aria-label="Choose a resume version"></div>
-      <div class="paper" aria-live="polite"><span id="revision">Backend role</span><p id="excerpt">Built a Spring Boot API to search and filter the product catalog.</p></div>
-      <button id="restore" type="button" class="button primary">Restore as new version</button>
-      <p class="footnote" id="revision-note" role="status" aria-atomic="true">Sample resume excerpts. Restoring a draft keeps all earlier versions.</p>
+      <div class="rm-steps" role="group" aria-label="Resume builder steps">
+       <button type="button"><i>1</i>Describe</button><button type="button"><i>2</i>Review</button><button type="button"><i>3</i>Template</button><button type="button"><i>4</i>Export</button>
+      </div>
+      <div class="rm-stage">
+       <div class="rm-row"><label for="rm-story">Describe yourself</label><button type="button" class="rm-link" id="rm-sample"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg>Switch sample</button></div>
+       <textarea id="rm-story" rows="4" maxlength="700" autocomplete="off" aria-describedby="rm-note" placeholder="I’m …, a … developer. I built … I use …"></textarea>
+       <button type="button" class="button primary" data-go="1"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Generate draft</button>
+      </div>
+      <div class="rm-stage" hidden>
+       <div class="rm-row"><strong>Review your details</strong><button class="rm-link" type="button" data-go="0">Edit story</button></div>
+       <div class="rm-pair">
+        <label>Full name<input data-field="name" maxlength="48" autocomplete="off" required></label>
+        <label>Role<input data-field="role" maxlength="64" placeholder="Job title" autocomplete="off"></label>
+       </div>
+       <label for="rm-skill">Skills</label>
+       <div class="rm-skills"><div id="rm-tags"></div><input id="rm-skill" maxlength="42" placeholder="Add skill" autocomplete="off"><button id="rm-add" type="button" aria-label="Add skill">+</button></div>
+       <label>Project<textarea data-field="project" rows="2" maxlength="700" placeholder="What did you build?"></textarea></label>
+       <details class="rm-more"><summary>Education, experience &amp; summary</summary>
+        <label>Education<input data-field="education" maxlength="700" autocomplete="off"></label>
+        <label>Experience<textarea data-field="experience" rows="2" maxlength="700"></textarea></label>
+        <label>Summary<textarea data-field="summary" rows="3" maxlength="700"></textarea></label>
+       </details>
+       <button class="button primary" type="button" data-go="2">Generate resume <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="rm-stage" hidden>
+       <div class="rm-row"><strong>Choose a layout</strong><button class="rm-link" type="button" data-go="1">Edit details</button></div>
+       <div class="rm-layouts" role="group" aria-label="Resume template"></div>
+       <button class="button primary" type="button" data-go="3">Preview resume <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="rm-stage" hidden>
+       <div class="rm-row"><strong id="rm-ready"></strong><button class="rm-link" type="button" data-go="1">Edit details</button></div>
+       <div class="rm-output" tabindex="0" aria-label="Resume preview"></div>
+       <div class="rm-actions">
+        <button id="rm-save" class="button" type="button">Save draft</button>
+        <button id="rm-print" class="button primary" type="button"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Print / Save PDF</button>
+       </div>
+       <div class="rm-row"><button class="rm-link" type="button" data-go="2">Change template</button><button type="button" id="rm-new" class="rm-link">New resume</button></div>
+      </div>
+      <div id="rm-shelf" hidden><label for="rm-saved">Saved this session</label><select id="rm-saved"></select></div>
+      <p id="rm-status" role="status" aria-atomic="true"></p>
+      <p id="rm-note" class="footnote">Simulated AI · Your text stays in this tab.</p>
      </div>
     </div>
    </article>

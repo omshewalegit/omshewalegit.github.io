@@ -55,13 +55,13 @@ window.createOrbitEngine=()=>{
    'NEP Generate college ka weekly timetable banata hai. Room, faculty aur student group ek hi time pe do jagah book na hon, ye check hota hai.',
    'DEAP 300 candidate timetables ko 80 generations tak improve karta hai. Pehle room, teacher aur group clashes check hote hain, phir gaps aur capacity.',
    'Perfect timetable guaranteed nahi hai. Naya schedule generate karne ke liye local FastAPI service chalni chahiye.'],
-  ['layers','Resume editing','ResuMint tailors a resume to a job without erasing the version you sent to the last company.',
-   'Imagine you sent v1 to a bank and edited v3 for a startup. Restoring v1 creates v4. You can still open the exact v3 you sent.',
-   'Spring Security validates the user. Owner-scoped queries load only their drafts. Spring AI suggests changes via Groq. A transaction saves the new revision and updates the current pointer together.',
-   'Restore the first draft, then select v3 again. Both versions are still there.',
-   'Do jobs ke liye do alag resumes chahiye? ResuMint AI edits suggest karta hai aur har purana draft sambhal ke rakhta hai.',
-   'Spring Security user verify karta hai. Spring AI aur Groq edits suggest karte hain. MySQL mein nayi revision aur current version ek hi transaction mein save hote hain.',
-   'ATS score ek estimate hai. Company shortlist karegi ya nahi, ye predict nahi kar sakta.'],
+  ['layers','AI resume builder','ResuMint turns a paragraph about your experience into a resume. Review the AI draft, choose from five templates and save a PDF.',
+   'Mira describes a library app she built. ResuMint puts ShelfTrack under Projects and Java under Skills. She can add PostgreSQL and try a different layout without retyping her story.',
+   'Spring AI sends your description to Groq. React opens the structured response in a ten-section editor and renders the layout you choose. Spring Boot saves each update as a new version in MySQL.',
+   'Generate a draft from the sample paragraph. Add a skill, tap a 3D template and check where the new skill appears in the preview.',
+   'Apne baare mein ek paragraph likho. ResuMint usse editable resume banata hai. Details check karo, paanch layouts mein se ek chuno aur PDF save karo.',
+   'Spring AI aur Groq description ko sections mein baantte hain. React mein details edit karke template chunte ho. Spring Boot har update ko MySQL mein naya version bana kar save karta hai.',
+   'AI draft mein numbers aur links check karna zaroori hai. ATS score ek estimate hai.'],
   ['vectors','Employee search','At Pidilite Industries, Om helped build PilTantra+, an internal assistant for finding answers in HR policies, procedures and SharePoint documents.',
    'Say an employee asks where to file an expense. Retrieval finds the relevant policy passages first. Llama 3 uses those passages to explain what to do.',
    'Om worked on document chunking, Qdrant indexing, metadata filters and prompt design. FastAPI connects document processing, retrieval and chat. The relevant passages give Llama 3 context for its answer.',
@@ -78,7 +78,7 @@ window.createOrbitEngine=()=>{
   'An ATS-style score estimates fit from a prompt. It cannot predict an employer’s decision. Revision history is useful when a suggested edit loses important detail.',
   'A fluent answer can still use the wrong policy. Om worked on retrieval, metadata filtering and prompt design to reduce that risk. The portfolio gives no public accuracy figure.'
  ];
- const deep=['Why Redis and Kafka?','Does it send emails?','What if a step fails?','How does DEAP work?','How does restore work?','How does RAG work?'];
+ const deep=['Why Redis and Kafka?','Does it send emails?','What if a step fails?','How does DEAP work?','Show a ResuMint example','How does RAG work?'];
  cases.forEach(([icon,purpose,short,example,flow,demo,hi,flowHi,limitHi],i)=>{
   const id=names[i],node=$(id);
   data[id]={id,icon,purpose,short,example,flow,demo,hi,flowHi,limitHi,limit:limits[i],deep:deep[i],
@@ -230,7 +230,7 @@ window.createOrbitEngine=()=>{
     t('Redis keeps a separate counter for each tenant, route and client IP. A Lua script increments it and sets its expiry atomically. Hit the limit and that key gets a 429, while other tenants keep going.','Redis har tenant, route aur IP ka alag counter rakhta hai. Lua script count aur expiry ek saath set karti hai. Limit cross hui toh us key ko 429 milta hai, doosre tenants chalte rehte hain.'));
   }
   if(/\b(rag|qdrant|llama|hallucinations?|vector search|retrieval|embeddings|semantic search)\b/.test(x))return project(pid,'detail',t('A question becomes a vector. Qdrant finds similar passages and metadata narrows the search to the right documents. Llama 3 receives those passages with the question, so it has policy text to work from.','Sawaal ko vector mein badalte hain. Qdrant relevant passages dhoondhta hai aur metadata filters sahi documents select karte hain. Phir Llama 3 ko sawaal ke saath ye context milta hai.'));
-  if(/\b(restore|versions?|revisions?)\b/.test(x)&&(subject===res||/restore/.test(x)))return project(res,'example');
+  if(/\b(restore|versions?|revisions?)\b/.test(x)&&(subject===res||/restore/.test(x)))return project(res,'detail','Saving a new resume starts its own v1. Updating that resume creates v2. The backend can copy older content to a new revision without deleting later work. The current editor opens the latest version.');
   if(/\b(does it send|automatically send|send emails|send mail)\b/.test(x))return project(mail,'detail',t('The extension puts a suggested reply in Gmail’s editor. You can change the wording or discard it. Only the user sends the email.','Extension sirf draft daalti hai. Mail edit, discard ya send karna tumhare haath mein hai.'));
   if(/\b(deap|genetic algorithm)\b/.test(x))return project(nep,'flow');
   if(/\b(simply|simpler|simple|example|eli5|layman|aasaan|easy words|use case)\b/.test(x)&&subject)return project(subject,'example');
@@ -248,7 +248,7 @@ window.createOrbitEngine=()=>{
   if(/\b(who is om|about om|intro|om kaun|om shewale|bio|om ke|om kaisa|kaha rehta|where is om|where is he from|location|about him|based in)\b/.test(x)&&!/\b(skills?|projects?|tech stack|experience|work|kaam|banaya|resume|education)\b/.test(x))return about('intro');
   if(/\b(best project|strongest project|favourite project|favorite project|impress me|surprise me|kuch special)\b/.test(x))return project(gate,'demo',t('I’d start with Gatekeeper. Can you block Atlas without blocking Nova? Send a burst of requests below, then try the other tenant.','Gatekeeper se start karo. Atlas ka quota khatam karne ke baad Nova ki request try karo. Dekhte hain kya hota hai!'));
   if(/\b(ai|llm|genai|agentic|artificial intelligence|machine learning)\b/.test(x)&&!/\b(spring|sales pulse|are you|assistant|robot)\b/.test(x))
-   return topics([mail,lex,res,pid],t('Three AI projects and one internship. MailCraft drafts, LexGuard reviews, ResuMint rewrites, and PilTantra+ retrieves policy evidence.','Teen AI projects aur ek internship. MailCraft replies banata hai, LexGuard contracts check karta hai, ResuMint resume edit karta hai aur PilTantra+ policy passages dhoondhta hai.'),['Compare AI projects','Pidilite internship','Quiz me']);
+   return topics([mail,lex,res,pid],t('Three AI projects and one internship. MailCraft drafts, LexGuard reviews, ResuMint builds resumes, and PilTantra+ retrieves policy evidence.','Teen AI projects aur ek internship. MailCraft replies banata hai, LexGuard contracts check karta hai, ResuMint resume banata hai aur PilTantra+ policy passages dhoondhta hai.'),['Compare AI projects','Pidilite internship','Quiz me']);
   if(/\b(java|spring boot|backend|full stack|react|python)\b/.test(x)&&/\b(projects?|works?|use[sd]?|examples?|built)\b/.test(x)){
    const ids=x.includes('python')?[lex,nep,pid]:/react|full stack/.test(x)?[mail,res,nep]:[gate,mail,res];
    return topics(ids,t('Here’s where I’d look in Om’s work. Pick one for a walkthrough.','In projects mein dekho. Kisi ek ko select karoge toh detail mein bataunga.'),['First one','Compare projects','Skills']);
