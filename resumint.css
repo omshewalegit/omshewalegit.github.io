@@ -115,3 +115,32 @@
  #rm-print-page{display:block;font-size:11pt;min-height:245mm;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  #rm-print-page:is(.rm-t2,.rm-t3){display:grid}
 }
+
+/* Keep long forms and previews compact only in the two-column project list. */
+@media(min-width:941px){
+ .project .rm-panel .panel-body{padding-top:0}
+ .project .rm-steps{margin-bottom:2px}
+ .project .rm-steps button{padding-block:7px}
+ .project #rm-story{padding:9px 12px;min-height:5em}
+ .project .rm-panel .button{margin-top:10px}
+ .project .rm-more label{margin-top:6px}
+ .project .rm-panel:has(.rm-stage:not([hidden]) :is(.rm-pair,.rm-output)) canvas{max-width:max(460px,68vh)}
+ .project .rm-page{padding-block:3%}
+ .project .rm-head{margin-bottom:1em;padding-bottom:.65em}
+ .project .rm-block+.rm-block{margin-top:1em}
+ @container(min-width:550px){
+  .project .rm-review{display:grid;grid-template-columns:5rem 1fr auto;align-items:center;gap:10px}
+  .project .rm-review > :is(.rm-row,.rm-pair,label:has(textarea),.rm-more[open]){grid-column:1/-1}
+  .project .rm-review .rm-row{margin-bottom:-8px}
+  .project .rm-review .rm-pair{grid-template-columns:1fr 1.15fr;gap:18px}
+  .project .rm-review .rm-pair label,.project .rm-review > label:has(textarea){display:grid;grid-template-columns:5rem minmax(0,1fr);align-items:center;gap:10px}
+  .project .rm-review .rm-pair label:last-child{grid-template-columns:auto minmax(0,1fr)}
+  .project .rm-review .rm-skills{grid-column:2/-1}
+  .project .rm-review .rm-more{grid-column:span 2}
+  .project .rm-review .rm-more summary{justify-content:flex-start;gap:10px;min-height:44px}
+  .project .rm-review .rm-more[open]+button{grid-column:1/-1}
+  .project .rm-review > label textarea{field-sizing:content;max-height:10em}
+  .project .rm-panel .rm-review > :is(label,.rm-skills,.rm-more,.button),.project .rm-review .rm-pair label,
+  .project .rm-review > label textarea,.project .rm-review .rm-pair input{margin-top:0}
+ }
+}
