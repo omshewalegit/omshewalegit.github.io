@@ -391,7 +391,7 @@
       const flat=at(null,...loc);
       text(flat,str,width,28,color,600);
     }
-    function laptop(p,title,accent){
+    function laptop(p,title,accent,drawScreen){
       const base=at(p,0,26,6);
       box(base,112,8,72,silver,3,1.5);
       box(at(base,0,4,0),101,2,49,ink,1,.5);
@@ -404,6 +404,11 @@
       const lcd=at(base,0,40,-36,-.15);
       box(lcd,115,79,7,metal,8,2);
       box(at(lcd,0,0,3.4),108,72,3,coal,5,1);
+      if(drawScreen){
+        drawScreen(at(lcd,0,0,5.4));
+        hit(at(base,0,5,0,-PI/2),112,72,'draft');
+        return;
+      }
       text(at(lcd,0,-1,5.4),title,87,29,accent);
       for(let j=0;j<3;j++)disk(at(lcd,-45+j*7,27,5.6),1.9,1,[red,honey,mint][j],0,1);
       line(lcd,0,-23,64,1.6,accent,5.5);
@@ -820,15 +825,14 @@
         ring(at(base,0,0,25),r-17,1,c,1,1,.6,1.45);
       }
       function workstation(){
-        const frame=assemble(at(root,-223,2,0,-.17,.28,.035),0);
         const accent=s.index===1?teal:blue;
-        desk(-222,99,accent);
-        box(at(frame,0,-76,-10),46,43,12,steel,6,2);
-        box(at(frame,0,-90,-9),101,7,52,silver,3,1);
-        box(frame,217,156,16,steel,14,4);
-        box(at(frame,0,0,7),212,151,5,'#131b29',12,2);
-        const face=at(frame,0,0,10);
-        print(face,198,137,'input'+s.index,(c,w,h)=>{
+        const frame=small(assemble(at(root,-213,-89,0,.11,.2),0),1.58);
+        foot(frame,142,110,accent);
+        laptop(frame,null,accent,lcd=>{
+          hit(lcd,115,79,'draft');
+          print(small(lcd,.51),198,137,'input'+s.index,screenArt);
+        });
+        function screenArt(c,w,h){
           const shade=c.createLinearGradient(0,0,w,h);
           shade.addColorStop(0,'#253047');shade.addColorStop(1,'#10131e');c.fillStyle=shade;c.fillRect(0,0,w,h);
           for(let j=0;j<3;j++){c.beginPath();c.arc(12+j*10,11,2.7,0,TAU);c.fillStyle=[red,honey,teal][j];c.fill();}
@@ -847,17 +851,7 @@
             drawText(c,d.role||'Your story',13,82,13,550,'#c3d4ed',171);
             for(let i=0;i<3;i++){c.fillStyle=i===2?accent:'#73819c';c.fillRect(13,98+10*i,[163,141,79][i],3.4);}
           }
-        });
-        line(face,0,-73,31,1.7,accent);
-        const keys=ground(root,-223,-80,45,.23);
-        box(keys,159,44,5,silver,5,1.5);
-        print(at(keys,0,0,2.6),150,39,'rm-keys',c=>{
-          c.fillStyle=ink;
-          for(let i=0;i<14;i++)for(let j=0;j<4;j++)c.fillRect(i*10.8,j*8,9.3,6.5);
-          c.fillRect(41,32,64,6);
-        });
-        shine(face,0,0,-25,325,accent,.2,247);
-        hit(face,216,156,'draft');
+        }
       }
       function processor(){
         const a=phase*1.1;
@@ -907,7 +901,7 @@
           line(scan,0,0,190,3,orange);
           shine(scan,0,0,2,250,orange,.85,80);
         }
-        label(at(root,-222,-113,86),s.index===1?'Your edits':'Your story',156,'#b7d8ff');
+        label(at(root,-213,-113,86),s.index===1?'Your edits':'Your story',156,'#b7d8ff');
         label(at(root,0,-113,86),'Spring AI',148,'#ffae77');
         label(at(root,224,-113,86),'Resume',148,white);
       }else if(turn){
