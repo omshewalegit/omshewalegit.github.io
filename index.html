@@ -34,7 +34,7 @@
  <script defer src="studio.js?v=rm1"></script>
  <script defer src="motion.js"></script>
  <script defer src="intent.js"></script>
- <script defer src="engine.js?v=rm1"></script>
+ <script defer src="engine.js?v=order1"></script>
  <script defer src="orbit.js?v=rm1"></script>
  <script defer src="notebook.js?v=rm1"></script>
  <script defer src="mumbai.js?v=2"></script>
@@ -268,119 +268,6 @@
      </div>
     </div>
    </article>
-   <article class="project" id="mailcraft">
-    <div class="project-text">
-     <p class="kind">Full-stack development</p><h3>MailCraft</h3><p class="product">AI email reply assistant</p>
-     <p>MailCraft drafts email replies inside Gmail. Its Chrome extension reads the latest message, asks Gemini to write a reply in your chosen tone, and puts the draft in Gmail’s reply box. You can edit every word before sending.</p>
-     <p class="built">Java · Spring Boot · Gemini API · React</p>
-     <details class="fold"><summary>Architecture &amp; trade-offs</summary>
-      <h4>Two clients, one API</h4><p>The extension offers six tones. A separate React client runs on Vercel. Both use the Spring Boot reply service hosted on Render.</p>
-      <h4>Keeping the user in control</h4><p>The backend passes message context and tone to Gemini through WebClient. It parses the JSON with Jackson and handles rate limits, upstream errors and unexpected response formats separately. The user edits and sends the message.</p>
-     </details>
-     <div class="sources"><img src="assets/github.svg" width="18" height="18" alt=""><a href="https://github.com/omshewalegit/MailCraft-extension" target="_blank" rel="noopener noreferrer">Extension</a><a href="https://github.com/omshewalegit/MailCraft-backend" target="_blank" rel="noopener noreferrer">Backend</a><a href="https://github.com/omshewalegit/MailCraft-Frontend" target="_blank" rel="noopener noreferrer">Frontend</a><a href="https://mail-craft-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">Web app</a></div>
-    </div>
-    <div class="device-panel mail-panel">
-     <div class="panel-header">
-      <span class="mono"><svg class="icon" aria-hidden="true"><use href="#orbit3d"/></svg>Email to draft</span>
-      <div class="lab-tools">
-       <button type="button" class="reset" id="reset-mail" aria-label="Reset MailCraft demo" title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
-       <button type="button" class="enlarge" title="Expand simulator" aria-label="Expand MailCraft simulator" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#fullview"/></svg></button>
-      </div>
-     </div>
-     <div class="viewport" data-lab="mailcraft" hidden>
-      <canvas width="720" height="306" role="button" tabindex="0" aria-label="MailCraft 3D model. Activate the envelope to change tone. Use left or right arrow keys to rotate and Home to reset the view."></canvas>
-      <div class="scene-caption"><span>Tap the envelope to change tone</span><span><svg class="icon" aria-hidden="true"><use href="#rotateview"/></svg>Drag to rotate</span></div>
-     </div>
-     <div class="panel-body">
-      <p class="subject">Meeting reschedule</p>
-      <p class="inbound">Can we move the review to Friday at 3 PM? Please bring the updated route diagram.</p>
-      <label class="inline-choice">Reply tone<select id="tone"><option>Professional</option><option>Formal</option><option>Friendly</option><option>Apologetic</option><option>Assertive</option><option>Concise</option></select></label>
-      <div class="paper" aria-live="polite"><div class="draft-bar"><span>Draft reply</span><button type="button" id="edit-draft">Edit draft</button></div><p id="draft">Friday at 3 PM works for me. I’ll bring the updated route diagram for the review.</p><textarea aria-label="Edit sample reply" rows="3" id="draft-input" maxlength="500" hidden></textarea></div>
-      <p class="footnote">Six sample replies. This demo never accesses your inbox or calls Gemini.</p>
-     </div>
-    </div>
-   </article>
-   <article class="project" id="lexguard">
-    <div class="project-text">
-     <p class="kind">Agentic AI</p><h3>LexGuard</h3><p class="product">Contract risk analyzer</p>
-     <p>LexGuard reviews PDF contracts and flags clauses that could cost you money or lock you into a commitment. It shows the original wording, explains the risk in plain English and suggests a revision for you to review.</p>
-     <p class="built">Python · LangGraph · Groq · Streamlit</p>
-     <details class="fold"><summary>Architecture &amp; trade-offs</summary>
-      <h4>Two reasoning passes</h4><p>One pass extracts obligations. A second, larger model scores risk and proposes replacement language. The graph distinguishes four risk levels and marks uncertain results for manual review.</p>
-      <h4>Partial failures</h4><p>Groq inference uses credential rotation with cooldowns. Streamlit caches analyses by extracted text and file hash. If simplification fails, the underlying assessment remains available with a coverage warning.</p>
-     </details>
-     <div class="sources"><img src="assets/github.svg" width="18" height="18" alt=""><a href="https://github.com/omshewalegit/LexGuard" target="_blank" rel="noopener noreferrer">Source code</a><a href="https://github.com/omshewalegit/LexGuard#screenshots" target="_blank" rel="noopener noreferrer">Screenshots</a></div>
-    </div>
-    <div class="device-panel lex-panel" role="region" aria-label="LexGuard example">
-     <div class="panel-header">
-      <span class="mono"><svg class="icon" aria-hidden="true"><use href="#orbit3d"/></svg>Contract review</span>
-      <div class="lab-tools">
-       <button type="button" class="reset" id="reset-lex" aria-label="Reset LexGuard demo" title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
-       <button type="button" class="enlarge" title="Expand simulator" aria-label="Expand LexGuard simulator" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#fullview"/></svg></button>
-      </div>
-     </div>
-     <div class="viewport" data-lab="lexguard" hidden>
-      <canvas width="720" height="306" role="button" tabindex="0" aria-label="LexGuard 3D model. Activate the contract for the next step. Use left or right arrow keys to rotate and Home to reset the view."></canvas>
-      <div class="scene-caption"><span>Tap the contract for the next step</span><span><svg class="icon" aria-hidden="true"><use href="#rotateview"/></svg>Drag to rotate</span></div>
-     </div>
-     <div class="panel-body">
-      <blockquote>“This contract renews for one year unless cancelled <mark>90 days before expiry</mark>.”</blockquote>
-      <div class="lex-steps" role="group" aria-label="Pipeline stage"><button aria-pressed="true">Validate</button><button aria-pressed="false">Classify</button><button aria-pressed="false">Extract</button><button aria-pressed="false">Assess</button><button aria-pressed="false">Simplify</button><button aria-pressed="false">Report</button></div>
-      <div class="log" role="status" aria-atomic="true" id="clause"><strong>Document validation</strong><p>The PDF reader checks that the sample contains readable contract text.</p></div>
-      <p class="footnote">Sample contract only. Consult a lawyer for legal advice.</p>
-     </div>
-    </div>
-   </article>
-   <article class="project" id="nep-generate">
-    <div class="project-text">
-     <p class="kind">Scheduling &amp; optimization</p>
-     <h3>NEP Generate</h3>
-     <p class="product">University timetable optimizer</p>
-     <p>NEP Generate builds weekly university timetables from course, faculty and classroom data. Its genetic algorithm compares schedules to reduce double bookings for rooms, lecturers and student groups while keeping two-period practicals together.</p>
-     <p class="built">Python · FastAPI · DEAP · pandas · React · Supabase</p>
-     <details class="fold">
-      <summary>Inside the genetic algorithm</summary>
-      <h4>Representing a week</h4>
-      <p>Each candidate assigns a start time, room and faculty member to every course. A two-slot practical reserves both periods. Courses shared across programs can affect several student groups at once.</p>
-      <h4>Scoring the trade-offs</h4>
-      <p>The evaluator checks for overlapping rooms, lecturers and student groups. Once those clashes are clear, it penalizes undersized rooms, gaps in the day and mismatches with faculty expertise.</p>
-      <h4>Searching for a better fit</h4>
-      <p>The Python solver uses DEAP to evolve 300 candidates over 80 generations through tournament selection, two-point crossover and shuffle mutation. It keeps the best schedule it finds, with no guarantee of a perfect solution.</p>
-      <h4>From a schedule to a file</h4>
-      <p>The React interface supports program-level PDF and Excel exports. The web preview shows the interface. Generating a fresh timetable requires a running local FastAPI service.</p>
-     </details>
-     <div class="sources"><img src="assets/github.svg" width="18" height="18" alt=""><a href="https://github.com/omshewalegit/NEP_TIMETABLE" target="_blank" rel="noopener noreferrer">Source code</a><a href="https://nep-timetable.vercel.app/" target="_blank" rel="noopener noreferrer">Web preview</a></div>
-    </div>
-    <div class="device-panel schedule" role="region" aria-label="NEP Generate schedule example">
-     <div class="panel-header">
-      <span class="mono"><svg class="icon" aria-hidden="true"><use href="#orbit3d"/></svg>Timetable lab</span>
-      <div class="lab-tools">
-       <button type="button" class="reset" id="reset-plan" aria-label="Reset NEP Generate demo" title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
-       <button type="button" class="enlarge" title="Expand simulator" aria-label="Expand NEP Generate simulator" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#fullview"/></svg></button>
-      </div>
-     </div>
-     <div class="viewport" data-lab="nep-generate" hidden>
-      <canvas width="720" height="306" role="button" tabindex="0" aria-label="NEP Generate 3D model. Activate to find a free slot or use the time grid below. Use left or right arrow keys to rotate and Home to reset the view."></canvas>
-      <div class="scene-caption"><span>Tap a slot to move the lecture</span><span><svg class="icon" aria-hidden="true"><use href="#rotateview"/></svg>Drag to rotate</span></div>
-     </div>
-     <div class="panel-body">
-      <div class="slot-prompt"><p>A practical takes Room A on Monday, 9–11 AM.</p><button id="fit-slot" type="button">Find a free slot</button></div>
-      <div class="modes" role="group" aria-label="Lecture room"><button data-room="A" aria-pressed="true">Room A</button><button data-room="B" aria-pressed="false">Room B</button></div>
-      <button type="button" class="time-picker" id="toggle-grid" aria-expanded="false" aria-controls="schedule-hours">Show time grid</button>
-      <div class="timetable" id="schedule-hours" hidden role="group" aria-label="Lecture start time">
-       <span aria-hidden="true">Time</span><span>Mon</span><span>Tue</span><span>Wed</span>
-       <span>09:00</span><button data-day="Monday" data-hour="9" aria-label="Monday at 9 AM"></button>
-       <button data-day="Tuesday" data-hour="9" aria-label="Tuesday at 9 AM"></button>
-       <button data-day="Wednesday" data-hour="9" aria-label="Wednesday at 9 AM"></button>
-       <span>10:00</span><button data-day="Monday" data-hour="10" aria-label="Monday at 10 AM"></button>
-       <button data-day="Tuesday" data-hour="10" aria-label="Tuesday at 10 AM"></button>
-       <button data-day="Wednesday" data-hour="10" aria-label="Wednesday at 10 AM"></button>
-      </div>
-      <div class="log" id="plan-result" role="status" aria-atomic="true"><strong>Room clash</strong><p>Both sessions need Room A at 10 AM on Monday.</p></div>
-      <p class="footnote">This example checks room availability for two classes with different lecturers and students.</p>
-     </div>
-    </div>
-   </article>
    <article class="project" id="resumint">
     <div class="project-text">
      <p class="kind">AI resume builder</p><h3>ResuMint</h3><p class="product">Resume in minutes</p>
@@ -448,6 +335,119 @@
       <div id="rm-shelf" hidden><label for="rm-saved">Saved this session</label><select id="rm-saved"></select></div>
       <p id="rm-status" role="status" aria-atomic="true"></p>
       <p id="rm-note" class="footnote">Simulated AI · Your text stays in this tab.</p>
+     </div>
+    </div>
+   </article>
+   <article class="project" id="nep-generate">
+    <div class="project-text">
+     <p class="kind">Scheduling &amp; optimization</p>
+     <h3>NEP Generate</h3>
+     <p class="product">University timetable optimizer</p>
+     <p>NEP Generate builds weekly university timetables from course, faculty and classroom data. Its genetic algorithm compares schedules to reduce double bookings for rooms, lecturers and student groups while keeping two-period practicals together.</p>
+     <p class="built">Python · FastAPI · DEAP · pandas · React · Supabase</p>
+     <details class="fold">
+      <summary>Inside the genetic algorithm</summary>
+      <h4>Representing a week</h4>
+      <p>Each candidate assigns a start time, room and faculty member to every course. A two-slot practical reserves both periods. Courses shared across programs can affect several student groups at once.</p>
+      <h4>Scoring the trade-offs</h4>
+      <p>The evaluator checks for overlapping rooms, lecturers and student groups. Once those clashes are clear, it penalizes undersized rooms, gaps in the day and mismatches with faculty expertise.</p>
+      <h4>Searching for a better fit</h4>
+      <p>The Python solver uses DEAP to evolve 300 candidates over 80 generations through tournament selection, two-point crossover and shuffle mutation. It keeps the best schedule it finds, with no guarantee of a perfect solution.</p>
+      <h4>From a schedule to a file</h4>
+      <p>The React interface supports program-level PDF and Excel exports. The web preview shows the interface. Generating a fresh timetable requires a running local FastAPI service.</p>
+     </details>
+     <div class="sources"><img src="assets/github.svg" width="18" height="18" alt=""><a href="https://github.com/omshewalegit/NEP_TIMETABLE" target="_blank" rel="noopener noreferrer">Source code</a><a href="https://nep-timetable.vercel.app/" target="_blank" rel="noopener noreferrer">Web preview</a></div>
+    </div>
+    <div class="device-panel schedule" role="region" aria-label="NEP Generate schedule example">
+     <div class="panel-header">
+      <span class="mono"><svg class="icon" aria-hidden="true"><use href="#orbit3d"/></svg>Timetable lab</span>
+      <div class="lab-tools">
+       <button type="button" class="reset" id="reset-plan" aria-label="Reset NEP Generate demo" title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
+       <button type="button" class="enlarge" title="Expand simulator" aria-label="Expand NEP Generate simulator" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#fullview"/></svg></button>
+      </div>
+     </div>
+     <div class="viewport" data-lab="nep-generate" hidden>
+      <canvas width="720" height="306" role="button" tabindex="0" aria-label="NEP Generate 3D model. Activate to find a free slot or use the time grid below. Use left or right arrow keys to rotate and Home to reset the view."></canvas>
+      <div class="scene-caption"><span>Tap a slot to move the lecture</span><span><svg class="icon" aria-hidden="true"><use href="#rotateview"/></svg>Drag to rotate</span></div>
+     </div>
+     <div class="panel-body">
+      <div class="slot-prompt"><p>A practical takes Room A on Monday, 9–11 AM.</p><button id="fit-slot" type="button">Find a free slot</button></div>
+      <div class="modes" role="group" aria-label="Lecture room"><button data-room="A" aria-pressed="true">Room A</button><button data-room="B" aria-pressed="false">Room B</button></div>
+      <button type="button" class="time-picker" id="toggle-grid" aria-expanded="false" aria-controls="schedule-hours">Show time grid</button>
+      <div class="timetable" id="schedule-hours" hidden role="group" aria-label="Lecture start time">
+       <span aria-hidden="true">Time</span><span>Mon</span><span>Tue</span><span>Wed</span>
+       <span>09:00</span><button data-day="Monday" data-hour="9" aria-label="Monday at 9 AM"></button>
+       <button data-day="Tuesday" data-hour="9" aria-label="Tuesday at 9 AM"></button>
+       <button data-day="Wednesday" data-hour="9" aria-label="Wednesday at 9 AM"></button>
+       <span>10:00</span><button data-day="Monday" data-hour="10" aria-label="Monday at 10 AM"></button>
+       <button data-day="Tuesday" data-hour="10" aria-label="Tuesday at 10 AM"></button>
+       <button data-day="Wednesday" data-hour="10" aria-label="Wednesday at 10 AM"></button>
+      </div>
+      <div class="log" id="plan-result" role="status" aria-atomic="true"><strong>Room clash</strong><p>Both sessions need Room A at 10 AM on Monday.</p></div>
+      <p class="footnote">This example checks room availability for two classes with different lecturers and students.</p>
+     </div>
+    </div>
+   </article>
+   <article class="project" id="lexguard">
+    <div class="project-text">
+     <p class="kind">Agentic AI</p><h3>LexGuard</h3><p class="product">Contract risk analyzer</p>
+     <p>LexGuard reviews PDF contracts and flags clauses that could cost you money or lock you into a commitment. It shows the original wording, explains the risk in plain English and suggests a revision for you to review.</p>
+     <p class="built">Python · LangGraph · Groq · Streamlit</p>
+     <details class="fold"><summary>Architecture &amp; trade-offs</summary>
+      <h4>Two reasoning passes</h4><p>One pass extracts obligations. A second, larger model scores risk and proposes replacement language. The graph distinguishes four risk levels and marks uncertain results for manual review.</p>
+      <h4>Partial failures</h4><p>Groq inference uses credential rotation with cooldowns. Streamlit caches analyses by extracted text and file hash. If simplification fails, the underlying assessment remains available with a coverage warning.</p>
+     </details>
+     <div class="sources"><img src="assets/github.svg" width="18" height="18" alt=""><a href="https://github.com/omshewalegit/LexGuard" target="_blank" rel="noopener noreferrer">Source code</a><a href="https://github.com/omshewalegit/LexGuard#screenshots" target="_blank" rel="noopener noreferrer">Screenshots</a></div>
+    </div>
+    <div class="device-panel lex-panel" role="region" aria-label="LexGuard example">
+     <div class="panel-header">
+      <span class="mono"><svg class="icon" aria-hidden="true"><use href="#orbit3d"/></svg>Contract review</span>
+      <div class="lab-tools">
+       <button type="button" class="reset" id="reset-lex" aria-label="Reset LexGuard demo" title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
+       <button type="button" class="enlarge" title="Expand simulator" aria-label="Expand LexGuard simulator" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#fullview"/></svg></button>
+      </div>
+     </div>
+     <div class="viewport" data-lab="lexguard" hidden>
+      <canvas width="720" height="306" role="button" tabindex="0" aria-label="LexGuard 3D model. Activate the contract for the next step. Use left or right arrow keys to rotate and Home to reset the view."></canvas>
+      <div class="scene-caption"><span>Tap the contract for the next step</span><span><svg class="icon" aria-hidden="true"><use href="#rotateview"/></svg>Drag to rotate</span></div>
+     </div>
+     <div class="panel-body">
+      <blockquote>“This contract renews for one year unless cancelled <mark>90 days before expiry</mark>.”</blockquote>
+      <div class="lex-steps" role="group" aria-label="Pipeline stage"><button aria-pressed="true">Validate</button><button aria-pressed="false">Classify</button><button aria-pressed="false">Extract</button><button aria-pressed="false">Assess</button><button aria-pressed="false">Simplify</button><button aria-pressed="false">Report</button></div>
+      <div class="log" role="status" aria-atomic="true" id="clause"><strong>Document validation</strong><p>The PDF reader checks that the sample contains readable contract text.</p></div>
+      <p class="footnote">Sample contract only. Consult a lawyer for legal advice.</p>
+     </div>
+    </div>
+   </article>
+   <article class="project" id="mailcraft">
+    <div class="project-text">
+     <p class="kind">Full-stack development</p><h3>MailCraft</h3><p class="product">AI email reply assistant</p>
+     <p>MailCraft drafts email replies inside Gmail. Its Chrome extension reads the latest message, asks Gemini to write a reply in your chosen tone, and puts the draft in Gmail’s reply box. You can edit every word before sending.</p>
+     <p class="built">Java · Spring Boot · Gemini API · React</p>
+     <details class="fold"><summary>Architecture &amp; trade-offs</summary>
+      <h4>Two clients, one API</h4><p>The extension offers six tones. A separate React client runs on Vercel. Both use the Spring Boot reply service hosted on Render.</p>
+      <h4>Keeping the user in control</h4><p>The backend passes message context and tone to Gemini through WebClient. It parses the JSON with Jackson and handles rate limits, upstream errors and unexpected response formats separately. The user edits and sends the message.</p>
+     </details>
+     <div class="sources"><img src="assets/github.svg" width="18" height="18" alt=""><a href="https://github.com/omshewalegit/MailCraft-extension" target="_blank" rel="noopener noreferrer">Extension</a><a href="https://github.com/omshewalegit/MailCraft-backend" target="_blank" rel="noopener noreferrer">Backend</a><a href="https://github.com/omshewalegit/MailCraft-Frontend" target="_blank" rel="noopener noreferrer">Frontend</a><a href="https://mail-craft-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">Web app</a></div>
+    </div>
+    <div class="device-panel mail-panel">
+     <div class="panel-header">
+      <span class="mono"><svg class="icon" aria-hidden="true"><use href="#orbit3d"/></svg>Email to draft</span>
+      <div class="lab-tools">
+       <button type="button" class="reset" id="reset-mail" aria-label="Reset MailCraft demo" title="Reset demo"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg></button>
+       <button type="button" class="enlarge" title="Expand simulator" aria-label="Expand MailCraft simulator" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#fullview"/></svg></button>
+      </div>
+     </div>
+     <div class="viewport" data-lab="mailcraft" hidden>
+      <canvas width="720" height="306" role="button" tabindex="0" aria-label="MailCraft 3D model. Activate the envelope to change tone. Use left or right arrow keys to rotate and Home to reset the view."></canvas>
+      <div class="scene-caption"><span>Tap the envelope to change tone</span><span><svg class="icon" aria-hidden="true"><use href="#rotateview"/></svg>Drag to rotate</span></div>
+     </div>
+     <div class="panel-body">
+      <p class="subject">Meeting reschedule</p>
+      <p class="inbound">Can we move the review to Friday at 3 PM? Please bring the updated route diagram.</p>
+      <label class="inline-choice">Reply tone<select id="tone"><option>Professional</option><option>Formal</option><option>Friendly</option><option>Apologetic</option><option>Assertive</option><option>Concise</option></select></label>
+      <div class="paper" aria-live="polite"><div class="draft-bar"><span>Draft reply</span><button type="button" id="edit-draft">Edit draft</button></div><p id="draft">Friday at 3 PM works for me. I’ll bring the updated route diagram for the review.</p><textarea aria-label="Edit sample reply" rows="3" id="draft-input" maxlength="500" hidden></textarea></div>
+      <p class="footnote">Six sample replies. This demo never accesses your inbox or calls Gemini.</p>
      </div>
     </div>
    </article>

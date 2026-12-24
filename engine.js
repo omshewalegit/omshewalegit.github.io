@@ -254,7 +254,7 @@ window.createOrbitEngine=()=>{
    return topics(ids,t('Here’s where I’d look in Om’s work. Pick one for a walkthrough.','In projects mein dekho. Kisi ek ko select karoge toh detail mein bataunga.'),['First one','Compare projects','Skills']);
   }
   if(/\b(projects|explore projects|what has he built|what did he build|portfolio work|all demos|show demos|repositories)\b/.test(x)||x==='work')
-   return topics(names.slice(0,5),t('Five projects, five different problems. Pick one and I’ll show you how it works.','Paanch projects, paanch alag problems. Ek choose karo, phir uska design samjhte hain.'),['AI projects','Java projects','Compare projects']);
+   return topics(Array.from(document.querySelectorAll('#work .project'),p=>p.id),t('Five projects, five different problems. Pick one and I’ll show you how it works.','Paanch projects, paanch alag problems. Ek choose karo, phir uska design samjhte hain.'),['AI projects','Java projects','Compare projects']);
   if(/\b(tech stack|skills|toolkit|frameworks|languages|technologies)\b/.test(x))return about('skills');
   if(/\b(where do you get|how do you know|who are you|what can you do|your name|how do you work|kon ho|tum kaun|are you ai|who made you)\b/.test(x))return about('robot');
   if(/\b(experience|where did he work|companies|work history)\b/.test(x))return about('experience');
