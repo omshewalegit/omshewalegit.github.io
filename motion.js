@@ -22,7 +22,9 @@ for(const img of lanes.querySelectorAll('.run:not(.duplicate) .chip img')){
 const order=['java','react','python','docker','springboot','redis','postgresql','git',
  'fastapi','github','googlegemini','mongodb','vscode','apachekafka','supabase','postman',
  'intellij','mysql','springsecurity','langchain','vercel','meta','streamlit','hibernate',
- 'jsonwebtokens','spring','langgraph','maven','render','qdrant','flyway'];
+ 'jsonwebtokens','spring','langgraph','maven','render','qdrant','flyway',
+ 'javascript','kubernetes','junit','githubactions','tailwindcss','numpy','linux',
+ 'html5','css3','lua','jenkins','swagger','nginx','reactrouter'];
 const icons=order.map(name=>skillImages.get(name)).filter(Boolean);
 let atlasDirty=true;
 for(const img of icons)if(!img.complete)img.addEventListener('load',()=>{atlasDirty=true;schedule();},{once:true});
@@ -98,7 +100,7 @@ function crystal(x,y,rad,spin,tilt,roll,detail,hot){
 // near the ends of each ellipse, where perspective would crowd the badges.
 function orbits(w,height){
  const inner=w<670, width=min(w*.434,816),heightLimit=min(height*.391,width*.635);
- const total=min(icons.length,w>=1160?31:w>=900?28:w>=670?25:w>=450?22:w>=360?20:17);
+ const total=min(icons.length,w>=1160?36:w>=900?31:w>=670?26:w>=450?22:w>=360?20:17);
  const outer=Math.round(total*.58);
  const radius=min(w*(inner ? .045 : .032),heightLimit*.186,35);
  return [
@@ -160,7 +162,8 @@ function placeBadges(tracks,scene,clock,progress,land,where){
    const cycle=clock/10.6+(i*.381966)%1;
    const turn=PI*(Math.floor(cycle)+ease(.38,.62,cycle%1));
    const yaw=turn-.49*p.u+.19*sin(clock*.91+i*2.19);
-   const index=i+count<icons.length&&cos(yaw)<0?i+count:i;
+   const face=Math.floor(cycle)+Number(cycle%1>=.5);
+   const index=i+count*(face%Math.ceil((icons.length-i)/count));
    const tilt=.19*p.v+.14*cos(clock*.76+2.13*i);
    const roll=.11*sin(i*3.1+clock*.7)-.09*p.u;
    const [tx,ty]=where(i,icons[index]);
@@ -219,7 +222,7 @@ function badgeRenderer(){
    gl_Position=vec4((clip/camera.xy-.5)*vec2(2.,-2.),-(centerRadius.z+v.z)/camera.z,1.);
    N=rotation*normal;
    local=position.xy*vec2(sign(position.z),1.);
-   uv=(vec2(mod(pose.w,6.),floor(pose.w/6.))+.5+local*.69)/6.;
+   uv=(vec2(mod(pose.w,8.),floor(pose.w/8.))+.5+local*.69)/8.;
    kind=material;
    alpha=opacity;
   }`);
@@ -307,7 +310,7 @@ function badgeRenderer(){
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
  const texture=document.createElement('canvas'),pen=texture.getContext('2d');
- texture.width=texture.height=6*128;
+ texture.width=texture.height=8*128;
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
  gl.clearColor(0,0,0,0);
  // A transparent WebGL layer avoids reading the GPU back into a 2D canvas.
@@ -322,7 +325,7 @@ function badgeRenderer(){
   if(atlasDirty){
    pen.clearRect(0,0,texture.width,texture.height);
    icons.forEach((img,i)=>{
-    if(img.complete&&img.naturalWidth)pen.drawImage(img,i%6*128+5,Math.floor(i/6)*128+5,118,118);
+    if(img.complete&&img.naturalWidth)pen.drawImage(img,i%8*128+5,Math.floor(i/8)*128+5,118,118);
    });
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,texture);
    gl.generateMipmap(gl.TEXTURE_2D);atlasDirty=false;

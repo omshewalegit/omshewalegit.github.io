@@ -32,7 +32,7 @@
  <script defer src="resumint.js?v=rm1"></script>
  <script defer src="experience.js"></script>
  <script defer src="studio.js?v=rm1"></script>
- <script defer src="motion.js"></script>
+ <script defer src="motion.js?v=stack2"></script>
  <script defer src="intent.js"></script>
  <script defer src="engine.js?v=shops1"></script>
  <script defer src="orbit.js?v=shops1"></script>
@@ -126,7 +126,7 @@
      <button id="grid-tools" aria-controls="lanes"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span>Show all</span></button>
     </div>
    </div>
-   <p class="caption">Select a skill to see how I used it and explore the project.</p>
+   <p class="caption">Select a skill for a practical example and a related project.</p>
    <div class="lanes still" id="lanes">
     <div class="lane" role="group" aria-label="Java backend &amp; full-stack"><h3>Java backend &amp; full-stack</h3><div class="belt"><div class="track"><div class="run">
      <button class="chip" type="button" data-project="Gatekeeper" data-note="I model tenant policies, route versions and rate-limit decisions as Java services." aria-haspopup="dialog"><img src="assets/java.svg" width="23" height="23" alt="">Java</button>
@@ -144,7 +144,14 @@
      <button class="chip" type="button" data-project="Gatekeeper" data-note="Route history and audit records live alongside tenant configuration in a relational database." aria-haspopup="dialog"><img src="assets/mysql.svg" width="23" height="23" alt="">MySQL</button>
      <button class="chip" type="button" data-project="Pidilite" data-note="PostgreSQL was the relational database in the PilTantra+ stack. Qdrant handled vector search." aria-haspopup="dialog"><img src="assets/postgresql.svg" width="23" height="23" alt="">PostgreSQL</button>
      <button class="chip" type="button" data-project="Sales Pulse AI" data-note="I use SQL to aggregate orders and compare monthly revenue by product category." aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#db"/></svg>SQL</button>
-    </div></div></div></div>
+        <button class="chip" type="button" data-project="MailCraft" data-note="The extension reads the active Gmail thread and inserts a draft into the reply editor." aria-haspopup="dialog"><img src="assets/javascript.svg" width="23" height="23" alt="">JavaScript (ES6+)</button>
+        <button class="chip" type="button" data-project="ResuMint" data-note="Labeled form fields let users review each part of a generated resume before export." aria-haspopup="dialog"><img src="assets/html5.svg" width="23" height="23" alt="">HTML5</button>
+        <button class="chip" type="button" data-project="ResuMint" data-note="Print styles control margins and page breaks when a browser exports a resume." aria-haspopup="dialog"><img src="assets/css3.svg" width="23" height="23" alt="">CSS3</button>
+        <button class="chip" type="button" data-project="ResuMint" data-note="Responsive utilities can put the editor and preview side by side on a laptop and stack them on a phone." aria-haspopup="dialog"><img src="assets/tailwindcss.svg" width="23" height="23" alt="">Tailwind CSS</button>
+        <button class="chip" type="button" data-project="ResuMint" data-note="A resume ID in the URL can link directly to an editor while the server checks ownership." aria-haspopup="dialog"><img src="assets/reactrouter.svg" width="23" height="23" alt="">React Router</button>
+        <button class="chip" type="button" data-project="Gatekeeper" data-note="A parameterized test can check that requests one through three pass and the fourth returns 429." aria-haspopup="dialog"><img src="assets/junit.svg" width="23" height="23" alt="">JUnit 5</button>
+        <button class="chip" type="button" data-project="MailCraft" data-note="An API specification can document the email content, tone and response format for the reply endpoint." aria-haspopup="dialog"><img src="assets/swagger.svg" width="23" height="23" alt="">Swagger / OpenAPI</button>
+       </div></div></div></div>
     <div class="lane" role="group" aria-label="Distributed systems"><h3>Distributed systems</h3><div class="belt"><div class="track"><div class="run">
      <button class="chip" type="button" data-project="Gatekeeper" data-note="I keep the route management service separate from the gateway that checks incoming paths, methods and rate limits." aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#gate"/></svg>API gateway</button>
      <button class="chip" type="button" data-project="Gatekeeper" data-note="I separated route administration from request policy checks so a route change has its own lifecycle." aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#services"/></svg>Microservices</button>
@@ -152,10 +159,14 @@
      <button class="chip" type="button" data-project="Gatekeeper" data-note="A Lua script increments a counter and sets its expiry together. Each tenant, route and client gets a separate allowance." aria-haspopup="dialog"><img src="assets/redis.svg" width="23" height="23" alt="">Redis</button>
      <button class="chip" type="button" data-project="Gatekeeper" data-note="A tenant’s route history is scoped to its organization. The rate limiter includes the tenant in the counter key." aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#services"/></svg>Multi-tenancy</button>
      <button class="chip" type="button" data-project="Gatekeeper" data-note="The gateway checks a fixed 60-second window per tenant, route and IP. Try the fourth request in the simulator to see how the sample limit works." aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#pulse"/></svg>Rate limiting</button>
-     <button class="chip" type="button" data-project="Gatekeeper" data-note="A Redis Lua script increments the counter and sets its expiry on the first request. Atomic execution prevents concurrent requests from splitting those steps." aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Lua scripting</button>
+     <button class="chip" type="button" data-project="Gatekeeper" data-note="A Redis Lua script increments the counter and sets its expiry on the first request. Atomic execution prevents concurrent requests from splitting those steps." aria-haspopup="dialog"><img src="assets/lua.svg" width="23" height="23" alt="">Lua scripting</button>
      <button class="chip" type="button" data-project="Gatekeeper" data-note="The management service sends a Kafka event after a successful transaction. The gateway uses it as a signal to request active routes." aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#services"/></svg>Event-driven updates</button>
      <button class="chip" type="button" data-project="Gatekeeper" data-note="Each management change creates a version and an audit record in a transaction so the history stays consistent." aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg>Route versioning</button>
-    </div></div></div></div>
+        <button class="chip" type="button" data-project="Gatekeeper" data-note="Route lookups read a local snapshot. A configuration event tells the gateway when to refresh it." aria-haspopup="dialog"><img src="assets/redis.svg" width="23" height="23" alt="">Caching strategies</button>
+        <button class="chip" type="button" data-project="Gatekeeper" data-note="A route change can commit before every gateway has loaded the new version." aria-haspopup="dialog"><img src="assets/apachekafka.svg" width="23" height="23" alt="">Eventual consistency</button>
+        <button class="chip" type="button" data-project="Gatekeeper" data-note="A retry should not apply the same change twice. A durable request key is one way to enforce this." aria-haspopup="dialog"><img src="assets/java.svg" width="23" height="23" alt="">Idempotency</button>
+        <button class="chip" type="button" data-project="Gatekeeper" data-note="The management service handles configuration changes separately from incoming API traffic." aria-haspopup="dialog"><img src="assets/springboot.svg" width="23" height="23" alt="">System design</button>
+       </div></div></div></div>
     <div class="lane" role="group" aria-label="AI systems"><h3>AI systems</h3><div class="belt"><div class="track"><div class="run">
      <button class="chip" type="button" data-project="LexGuard" data-note="Python ties the PDF reader, typed workflow state and report generator together." aria-haspopup="dialog"><img src="assets/python.svg" width="23" height="23" alt="">Python</button>
      <button class="chip" type="button" data-project="Pidilite" data-note="I helped integrate endpoints for document processing, retrieval and employee questions." aria-haspopup="dialog"><img src="assets/fastapi.svg" width="23" height="23" alt="">FastAPI</button>
@@ -173,7 +184,10 @@
      <button class="chip" type="button" data-project="MailCraft" data-note="The reply service combines the latest email with a tone instruction. The generated draft stays editable in Gmail." aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg>Prompt engineering</button>
      <button class="chip" type="button" data-project="LexGuard" data-note="The interface takes a PDF and presents warnings alongside the original contract language." aria-haspopup="dialog"><img src="assets/streamlit.svg" width="23" height="23" alt="">Streamlit</button>
      <button class="chip" type="button" data-project="NEP Generate" data-note="The solver evolves possible timetables with selection, crossover and mutation. It checks scheduling clashes before softer preferences." aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#vectors"/></svg>Genetic algorithms</button>
-    </div></div></div></div>
+        <button class="chip" type="button" data-project="Pidilite" data-note="Similarity scores rank document chunks against the employee’s question." aria-haspopup="dialog"><img src="assets/qdrant.png" width="23" height="23" alt="">Vector search</button>
+        <button class="chip" type="button" data-project="Pidilite" data-note="Splitting policies into passages lets the retrieval step return a relevant section of a long document." aria-haspopup="dialog"><img src="assets/langchain.svg" width="23" height="23" alt="">Text chunking</button>
+        <button class="chip" type="button" data-project="NEP Generate" data-note="A room-by-time array can flag overlapping lectures wherever occupancy exceeds one." aria-haspopup="dialog"><img src="assets/numpy.svg" width="23" height="23" alt="">NumPy</button>
+       </div></div></div></div>
     <div class="lane" role="group" aria-label="Data &amp; developer tools"><h3>Data &amp; developer tools</h3><div class="belt"><div class="track"><div class="run">
      <button class="chip" type="button" data-project="Gatekeeper" data-note="Version control keeps the gateway, management service and database migrations together." aria-haspopup="dialog"><img src="assets/git.svg" width="23" height="23" alt="">Git</button>
      <button class="chip" type="button" data-project="Gatekeeper" data-note="The public repository contains the implementation behind this portfolio’s gateway simulation." aria-haspopup="dialog"><img src="assets/github.svg" width="23" height="23" alt="">GitHub</button>
@@ -187,31 +201,49 @@
      <button class="chip" type="button" data-project="NEP Generate" data-note="The Python scheduler turns its best candidate into a DataFrame and joins course, room and faculty details for the timetable." aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#layers"/></svg>pandas</button>
      <button class="chip" type="button" data-project="MailCraft" data-note="The React client lives on Vercel and calls a separately hosted Spring Boot API." aria-haspopup="dialog"><img src="assets/vercel.svg" width="23" height="23" alt="">Vercel</button>
      <button class="chip" type="button" data-project="MailCraft" data-note="The extension connects to a Spring Boot backend hosted on Render." aria-haspopup="dialog"><img src="assets/render.svg" width="23" height="23" alt="">Render</button>
-    </div></div></div></div>
+        <button class="chip" type="button" data-project="Gatekeeper" data-note="A pull request workflow can run the Maven test suite before a gateway change is merged." aria-haspopup="dialog"><img src="assets/githubactions.svg" width="23" height="23" alt="">GitHub Actions</button>
+        <button class="chip" type="button" data-project="Gatekeeper" data-note="Multiple gateway pods can share one Redis quota so scaling up does not multiply the limit." aria-haspopup="dialog"><img src="assets/kubernetes.svg" width="23" height="23" alt="">Kubernetes</button>
+        <button class="chip" type="button" data-project="MailCraft" data-note="A shell request to the reply endpoint helps distinguish an API error from a browser integration issue." aria-haspopup="dialog"><img src="assets/linux.svg" width="23" height="23" alt="">Linux</button>
+        <button class="chip" type="button" data-project="ResuMint" data-note="A reverse proxy can serve the React app and forward API requests to Spring Boot under one domain." aria-haspopup="dialog"><img src="assets/nginx.svg" width="23" height="23" alt="">Nginx</button>
+        <button class="chip" type="button" data-project="Gatekeeper" data-note="A pipeline can test the Java modules before packaging the gateway service." aria-haspopup="dialog"><img src="assets/jenkins.svg" width="23" height="23" alt="">Jenkins</button>
+        <button class="chip" type="button" data-project="Gatekeeper" data-note="One Compose configuration starts the local Redis and Kafka dependencies together." aria-haspopup="dialog"><img src="assets/docker.svg" width="23" height="23" alt="">Docker Compose</button>
+       </div></div></div></div>
    </div>
    <details class="fold" id="expertise">
     <summary>Full Technical Profile</summary>
     <dl class="profile">
-     <dt>Programming Languages</dt>
-     <dd>Java, Python, SQL and JavaScript.</dd>
-     <dt>Backend Engineering</dt>
-     <dd>Spring Boot, Spring MVC, Spring Security, Spring Data JPA, Hibernate, Maven, RESTful API Design, JWT Authentication, Role-Based Access Control (RBAC), Transaction Management and Exception Handling.</dd>
-     <dt>Distributed Systems &amp; Architecture</dt>
-     <dd>Microservices Architecture, API Gateway, Multi-Tenant Architecture, Event-Driven Architecture, Distributed Rate Limiting, Request Idempotency, Redis Lua Scripting, Distributed Caching, Route Versioning, Dynamic Configuration Management, Hot Reloading, AtomicReference, Thread Safety and Zero-Downtime Configuration Updates.</dd>
-     <dt>Databases &amp; Infrastructure</dt>
-     <dd>MySQL, PostgreSQL, MongoDB, Redis, Qdrant, Apache Kafka, Flyway, Supabase, Docker and Docker Compose.</dd>
-     <dt>AI &amp; Agentic Systems</dt>
-     <dd>Spring AI, FastAPI, LangChain, LangGraph, Agentic AI, Multi-Agent Orchestration, Prompt Engineering, Document Processing, Vector Embeddings, Vector Search, Metadata Filtering, Semantic Retrieval, Llama 3, Retrieval-Augmented Generation (RAG), Google Gemini API and Groq API Integration.</dd>
-     <dt>Optimization &amp; Evolutionary Computing</dt>
-     <dd>Genetic Algorithms, DEAP, Constraint-Based Optimization, Fitness Function Design, Constraint Scoring and Automated Timetable Generation.</dd>
-     <dt>Machine Learning &amp; Data Processing</dt>
-     <dd>Linear Regression, Logistic Regression, Decision Trees, Support Vector Machines (SVM), XGBoost, K-Means Clustering, Principal Component Analysis (PCA), Supervised Learning, Unsupervised Learning and pandas.</dd>
-     <dt>Frontend &amp; Application Development</dt>
-     <dd>React, Streamlit and Chrome Extension Development.</dd>
-     <dt>Developer Tools &amp; Deployment</dt>
-     <dd>Git, GitHub, IntelliJ IDEA, Visual Studio Code, Postman, Vercel and Render.</dd>
-     <dt>Computer Science &amp; Engineering Foundations</dt>
-     <dd>Data Structures &amp; Algorithms, Object-Oriented Programming, Database Management Systems, Operating Systems, Computer Networks, Software Design Patterns, System Design, Artificial Intelligence and Machine Learning.</dd>
+     <dt>Java fundamentals</dt>
+     <dd>Core Java, object-oriented programming (OOP), Java Collections Framework, Java 8 features, Java Streams API, exception handling, multithreading &amp; concurrency, JVM internals.</dd>
+     <dt>Spring backend</dt>
+     <dd>Spring Framework, Spring Core, dependency injection, Spring Boot, Spring MVC, Spring Security, Spring Data JPA, Hibernate, Spring transactions, Spring AI.</dd>
+     <dt>APIs &amp; testing</dt>
+     <dd>REST APIs, JWT authentication, role-based access control (RBAC), bean validation, global exception handling, API documentation (Swagger / OpenAPI), JUnit 5, Mockito, Maven.</dd>
+     <dt>Frontend</dt>
+     <dd>JavaScript (ES6+), HTML5, CSS3, React, React Hooks, React Router, Context API, Tailwind CSS, Chrome extension development.</dd>
+     <dt>Distributed systems</dt>
+     <dd>System design (HLD &amp; LLD), monolithic architecture, microservices architecture, API gateway, service discovery, load balancing, horizontal &amp; vertical scaling, multi-tenancy, WebSockets, route versioning.</dd>
+     <dt>Data &amp; messaging</dt>
+     <dd>Database sharding, database replication, caching strategies, Redis, Lua scripting, rate limiting, Apache Kafka, message queues, event-driven architecture, dynamic configuration, hot reloading, AtomicReference, thread safety.</dd>
+     <dt>Consistency &amp; resilience</dt>
+     <dd>CAP theorem, consistency models, eventual consistency, fault tolerance, high availability, circuit breaker pattern, retry mechanisms, distributed transactions, Saga pattern, idempotency.</dd>
+     <dt>Machine learning</dt>
+     <dd>Python, machine learning, deep learning, natural language processing (NLP), transformer architecture, attention mechanism, large language models (LLMs), linear and logistic regression, decision trees, SVM, XGBoost, K-means clustering, PCA, supervised and unsupervised learning.</dd>
+     <dt>Generative AI</dt>
+     <dd>FastAPI, Pydantic, Streamlit, LangChain, LangGraph, Llama 3, Google Gemini, Groq, Spring AI, prompt engineering, LLM integration, LLM evaluation, fine-tuning, model quantization.</dd>
+     <dt>Retrieval &amp; search</dt>
+     <dd>Retrieval-augmented generation (RAG), vector databases, Qdrant, embeddings, semantic search, hybrid search, text chunking, reranking, vector similarity search, metadata filtering, document processing.</dd>
+     <dt>Agentic AI</dt>
+     <dd>Multi-agent systems, agentic workflows, AI agent orchestration, function calling, tool calling.</dd>
+     <dt>Optimization</dt>
+     <dd>Genetic algorithms, DEAP, constraint-based optimization, fitness function design, constraint scoring, automated timetable generation.</dd>
+     <dt>Databases</dt>
+     <dd>MySQL, PostgreSQL, MongoDB, Supabase, SQL, database management systems (DBMS), database indexing, database normalization, ACID properties, query optimization, database transactions, connection pooling, Flyway.</dd>
+     <dt>DevOps &amp; monitoring</dt>
+     <dd>Git, GitHub, GitHub Actions, CI/CD, Docker, Docker Compose, Kubernetes, Linux, shell scripting, Nginx, Jenkins, Vercel, Render, logging &amp; monitoring, distributed tracing.</dd>
+     <dt>Developer tools</dt>
+     <dd>IntelliJ IDEA, VS Code, Postman, Swagger, pandas, NumPy.</dd>
+     <dt>Computer science</dt>
+     <dd>Data structures &amp; algorithms, operating systems, computer networks, software design patterns, artificial intelligence.</dd>
     </dl>
    </details>
   </div>
