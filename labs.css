@@ -123,3 +123,19 @@ html.lab-open{overflow:hidden}
   .project .lab-actions button{padding-inline:8px}
  }
 }
+
+/* High-density scenes stay compact. Phones can inspect the artwork at full size. */
+.device-panel .panel-header .mono{font:650 .875rem/1.3 Inter,Arial,sans-serif;letter-spacing:.045em}
+.device-panel .viewport .scene-caption{font-size:.875rem;color:#f1f1f4;font-weight:500}
+.scene-caption span+span{color:#d1d3dc}
+.scene-zoom{display:none}
+@container(max-width:540px){
+ .device-panel .panel-header .mono{font-size:.8125rem;letter-spacing:.02em}
+ .device-panel .viewport .scene-caption{display:flex;justify-content:space-between;flex-wrap:nowrap;gap:6px;padding:2px 12px 6px;font-size:.875rem}
+ .device-panel .viewport .scene-caption span+span{display:none}
+ .scene-zoom{display:block;flex:none;min-height:44px;padding-inline:6px;color:#ffab7b;font-weight:600}
+ .scene-window.magnified{overflow-x:auto;scrollbar-width:thin;scrollbar-color:#dc804c #24262c}
+ #lab-dialog .scene-window.magnified canvas,.device-panel .scene-window.magnified canvas{width:820px;max-width:none;touch-action:auto}
+ .scene-caption.zoomed span:first-child{display:none}
+ .scene-caption.zoomed:before{content:'Swipe to explore'}
+}

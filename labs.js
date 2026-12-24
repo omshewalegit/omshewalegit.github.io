@@ -94,7 +94,7 @@
     // Cache the printed faces of miniature documents and instrument panels.
     function texture(key,w,h,draw){
       if(textures.has(key))return textures.get(key);
-      const scale=min(2.2,490/max(w,h)),sw=Math.ceil(w*scale),sh=Math.ceil(h*scale);
+      const scale=min(3.5,640/max(w,h)),sw=Math.ceil(w*scale),sh=Math.ceil(h*scale);
       if(sx+sw+2>=n){sx=1;sy+=row+3;row=0;}
       if(sy+sh+2>=surface.height){
         // Retain dynamically referenced labels by growing the sheet vertically.
@@ -357,7 +357,8 @@
     for(let i=0;i<9;i++)f[i]*=1-.65*v;
     return f;
   }
-  function instrument(g){
+  function instrument(g,canvas){
+    const narrow=()=>canvas && canvas.clientWidth<510;
     const {box,disk,ring,print,text,glow,poly,hit}=g;
     const line=(f,x,y,w,h,c,z=.35)=>box(at(f,x,y,z),w,h,.35,c,0,0,1);
     function shine(f,x,y,z,w,c,alpha=.65,h=w){glow(at(f,x,y,z),w,h,c,alpha);}
@@ -389,7 +390,7 @@
     function label(f,str,width=146,color=ivory){
       const loc=screen(f);
       const flat=at(null,...loc);
-      text(flat,str,width,28,color,600);
+      text(flat,str,narrow()?width+14:width,narrow()?36:30,color,680);
     }
     function laptop(p,title,accent,drawScreen){
       const base=at(p,0,26,6);
@@ -409,7 +410,7 @@
         hit(at(base,0,5,0,-PI/2),112,72,'draft');
         return;
       }
-      text(at(lcd,0,-1,5.4),title,87,29,accent);
+      text(at(lcd,0,-1,5.4),title,96,34,accent);
       for(let j=0;j<3;j++)disk(at(lcd,-45+j*7,27,5.6),1.9,1,[red,honey,mint][j],0,1);
       line(lcd,0,-23,64,1.6,accent,5.5);
       shine(lcd,0,0,7,124,accent,.13,81);
@@ -427,7 +428,7 @@
       const top=at(p,0,135,0);
       box(top,139,31,60,metal,8,3);
       box(at(top,0,0,29.5),119,24,4,coal,5,1);
-      text(at(top,0,0,32),v,98,21,accent,760);
+      text(at(top,0,0,32),v,101,24,ivory,760);
       box(at(top,0,-16,0),85,4,46,accent,1,1,1);
       const boom=at(p,-39,50,15,0,0,(1-down)*1.42);
       box(at(boom,40,0,0),82,10,8,ivory,1,1);
@@ -582,7 +583,7 @@
       box(at(env,0,-12,-19),198,114,6,orange,7,2);
       const note=at(env,0,37+19*open,0,-.14,0,-.05);
       sheet(note,167,123);
-      text(at(note,0,32,2.5),'Fri, 3 PM?',136,29,'#392139',740);
+      text(at(note,0,32,2.5),'Fri, 3 PM?',148,35,'#392139',740);
       rule(note,-62,9,121,'#e77a43',5);rule(note,-62,-5,85);
       rule(note,-62,-18,102);rule(note,-62,-30,92);
       box(at(env,0,-20,6),197,92,8,'#ce481b',5,2);
@@ -610,10 +611,10 @@
       const page=at(paper,0,0,10);
       disk(at(page,-53,57,1),14,2,c,0,1);
       text(at(page,-53,57,2.2),'R',18,21,coal);
-      text(at(page,20,57,1),'Reply',80,25,pearl);
+      text(at(page,20,57,1),'Reply',93,31,pearl);
       line(page,0,32,130,1.5,metal);
       const starts=['Friday at 3','I confirm','Works great!','Sorry for','Let’s confirm','3 PM works.'];
-      if(t>.51)text(at(page,0,9,1),starts[s.index],136,24,c);
+      if(t>.51)text(at(page,0,9,1),starts[s.index],144,29,ivory);
       for(let i=0;i<3;i++){
         const w=[128,118,92][i]*smooth((t-.54-i*.07)*5.6);
         if(w>1)line(page,-63+w*.5,-14-i*13,w,4,silver);
@@ -648,7 +649,7 @@
       sheet(at(face,2,-3,0,0,0,-.065),207,229,ivory);
       sheet(at(face,0,0,6),202,231);
       const page=at(face,0,0,7);
-      text(at(page,0,79,2.6),'Contract',155,31,'#242334',800);
+      text(at(page,0,79,2.6),'Contract',176,38,'#242334',800);
       line(page,0,57,156,2,orange,1.5);
       box(at(page,0,112,3),90,25,12,metal,6,2);
       box(at(page,0,113,9),67,11,3,silver,3,1);
@@ -658,7 +659,7 @@
         rule(page,-79,43-15*i,155-[0,18,32,0][i%4],'#868697',4);
       }
       line(page,0,-10,161,33,stage===3?'#ffb28d':'#ffda93',1.6);
-      text(at(page,0,-10,2.4),'90 days',stage===2||stage===3?84:123,30,'#472017',800);
+      text(at(page,0,-10,2.4),'90 days',stage===2||stage===3?100:145,35,'#472017',800);
       const level=67-140*pass;
       if(t<1||stage===0){
         const beam=at(page,0,t<1?level:40,6);
@@ -712,6 +713,8 @@
     function schedule(root,s,prev,t){
       const tone=s.conflict?red:mint;
       campus(root,s.room,tone);
+      // Compensate for the timetable's tilted surface and use compact hour labels on phones.
+      const slot=i=>['Mon','Tue','Wed'][i%3]+(i>2?' 10':' 9')+(narrow()?'':' AM');
       const board=assemble(at(root,99,-9,0),1);
       const base=ground(board,0,-29,0);
       glow(base,688,550,'#010105',.9);
@@ -725,8 +728,8 @@
         box(at(tile,0,0,3),136,115,5,on?tone:lab?orange:metal,10,1,1);
         box(at(tile,0,0,h/2+5),132,110,h,lab?'#cf602c':'#343b49',10,3);
         const top=at(tile,0,0,h+6);
-        text(at(top,0,26,0),['Mon','Tue','Wed'][i%3]+(i>2?' 10 AM':' 9 AM'),114,30,pearl);
-        if(lab)text(at(top,0,-17,.2),'Lab',96,29,ivory);
+        text(at(top,0,26,0),slot(i),122,39,lab?ink:pearl);
+        if(lab)text(at(top,0,-17,.2),'Lab',96,36,ink);
         else{
           line(top,0,-16,24,4,silver);line(top,0,-16,4,24,silver);
         }
@@ -736,8 +739,8 @@
       const shift=sin(t*PI)*58;
       const lecture=ground(board,mix(a,x,u),31+(s.conflict?16:0)+shift,mix(b,z,u));
       box(lecture,129,109,19,tone,10,3);
-      text(at(lecture,0,24,10),['Mon','Tue','Wed'][s.index%3]+(s.index>2?' 10 AM':' 9 AM'),115,30,'#19151d');
-      text(at(lecture,0,-16,10),s.conflict?'Clash':'Lecture',110,30,'#19151d',800);
+      text(at(lecture,0,24,10),slot(s.index),121,39,'#19151d');
+      text(at(lecture,0,-16,10),s.conflict?'Clash':'Lecture',115,35,'#19151d',800);
       shine(lecture,0,0,-19,220,tone,.35,178);
       if(t>.8)hit(at(lecture,0,0,12),129,109,s.index);
     }
@@ -775,14 +778,21 @@
           type(name.split(' ').map(p=>p[0]).join('').slice(0,2),29,34,14,accent,33,'center');
         }else if(i===1||i===3)fill(0,0,w,5,accent);
         const x=split?67:13;
-        type(name,mid?w/2:x,26,split?17:21,dark,w-x-9,mid?'center':'left');
-        type(d.role,mid?w/2:x,44,10,accent,w-x-9,mid?'center':'left');
+        type(name,mid?w/2:x,26,split?20:narrow()?29:24,dark,w-x-9,mid?'center':'left');
+        if(!narrow())type(d.role,mid?w/2:x,44,14,accent,w-x-9,mid?'center':'left');
         fill(x,56,w-x-10,1.6,i===0?dark:'#bbc4cf');
         const body=(key,value,x,y,width,color,fg=dark)=>{
-          type(key.toUpperCase(),x,y,10,color,width);
+          if(narrow()){
+            if(width>=95)type(key,x,y,23,color,width);
+            else fill(x,y,width*.83,6,color);
+            fill(x,y+17,width*.94,4,'#97a6ba');
+            fill(x,y+26,width*.66,4,'#97a6ba');
+            return;
+          }
+          type(key.toUpperCase(),x,y,14,color,width);
           if(!value)return;
-          drawText(c,value,x,y+15,8.5,530,fg,width);
-          for(let j=0;j<2;j++)fill(x,y+24+7*j,width*(j?.63:.96),2.4,fg===white?'#91b4bf':'#adb6c4');
+          drawText(c,value,x,y+17,13,600,fg,width);
+          for(let j=0;j<2;j++)fill(x,y+28+6*j,width*(j?.63:.96),2.4,fg===white?'#91b4bf':'#adb6c4');
         };
         const info=[['Summary',d.summary],['Experience',d.experience],['Projects',d.project],['Education',d.education],['Skills',d.skills.join(' · ')]].filter(v=>v[1]);
         if(i===4)fill(15,69,1.5,138,'#e7b497');
@@ -803,7 +813,7 @@
         const margin=selected?orange:metal;
         box(at(doc,0,0,-7),184,235,11,margin,8,2.4);
         for(let j=2;j>=0;j--)box(at(doc,j*1.4,j*1.8,-j*2),177,228,2,j?'#bdc3cf':white,4,.7,1);
-        print(at(doc,0,0,1.15),174,225,'cv'+i,(c,w,h)=>paperPrint(c,w,h,i));
+        print(at(doc,0,0,1.15),174,225,'cv'+i+narrow(),(c,w,h)=>paperPrint(c,w,h,i));
         if(selected){
           shine(doc,0,0,-14,345,orange,.32,348);
           const seal=at(doc,74,-93,7,0,-.1,.08);
@@ -830,7 +840,7 @@
         foot(frame,142,110,accent);
         laptop(frame,null,accent,lcd=>{
           hit(lcd,115,79,'draft');
-          print(small(lcd,.51),198,137,'input'+s.index,screenArt);
+          print(small(lcd,.51),198,137,'input'+s.index+narrow(),screenArt);
         });
         function screenArt(c,w,h){
           const shade=c.createLinearGradient(0,0,w,h);
@@ -841,14 +851,14 @@
             for(const [j,v] of [name,d.skills.join(', '),d.project||d.experience||d.summary||d.education].entries()){
               const y=30+j*35;
               c.fillStyle='#26394a';c.beginPath();c.roundRect(9,y,w-18,28,5);c.fill();
-              drawText(c,v||'—',18,y+14,13,580,white,137);
+              drawText(c,v||'—',18,y+14,18,640,white,137);
               if(v)drawText(c,'✓',166,y+14,16,700,teal,17);
             }
           }else{
             c.beginPath();c.arc(30,50,17,0,TAU);c.fillStyle='#84c3ff';c.fill();
             drawText(c,name[0],30,51,19,780,'#102341',24,'center');
-            drawText(c,name,56,49,18,680,white,132);
-            drawText(c,d.role||'Your story',13,82,13,550,'#c3d4ed',171);
+            drawText(c,name,56,49,narrow()?28:23,680,white,132);
+            drawText(c,narrow()?'Your profile':d.role||'Your story',13,82,narrow()?23:18,600,'#e4efff',171);
             for(let i=0;i<3;i++){c.fillStyle=i===2?accent:'#73819c';c.fillRect(13,98+10*i,[163,141,79][i],3.4);}
           }
         }
@@ -925,7 +935,7 @@
         const plaque=at(root,0,-106,77,-.22);
         box(plaque,174,32,6,metal,7,1.5);
         box(at(plaque,0,0,3),170,28,3,ink,6,1);
-        text(at(plaque,0,0,5),s.layout,151,22,'#ffae77');
+        text(at(plaque,0,0,5),s.layout,155,27,'#ffae77');
       }else{
         desk(0,122,orange);
         const page=at(root,0,18+sin(phase*1.6)*2,8,-.19,.16+.095*sin(phase*1.2)+.6*(1-f),.04);
@@ -937,7 +947,7 @@
           box(at(badge,0,0,4),166,39,4,ink,10,1);
           disk(at(badge,-63,0,7),11,2,teal,0,1);
           check(at(badge,-63,0,9),12,ink);
-          text(at(badge,14,0,7),['Reviewed',s.layout,'PDF ready'][i],114,22,white,610);
+          text(at(badge,14,0,7),['Reviewed',s.layout,'PDF ready'][i],117,27,white,680);
         }
         desk(215,73,teal);
         const tile=at(root,216+27*(1-f),5+6*sin(phase*1.8),0,-.14,-.38,-.11);
@@ -1197,15 +1207,15 @@
       if(!visible||document.hidden)return;
       if(!g){
         g=renderer(canvas);
-        draw=instrument(g)[id];
+        draw=instrument(g,canvas)[id];
         if(first&&state.sent&&now-changeAt<3000)changeAt=now;
 
         first=false;
       }
       if(shapeDirty){
-        const w=Math.ceil(canvas.getBoundingClientRect().width*min(2,max(id==='resumint'?1.8:1.35,devicePixelRatio)));
+        const w=Math.ceil(canvas.clientWidth*clamp(devicePixelRatio,2,3));
         if(!w)return;
-        canvas.width=clamp(w,480,1620);
+        canvas.width=clamp(w,900,2160);
         canvas.height=Math.round(canvas.width*H/W);
         shapeDirty=false;
       }
@@ -1266,7 +1276,24 @@
           break;
       }
     }
-    function home(){progress=1;tilt=pitch0;yaw=0;animate();}
+    // Keep the original camera and hit coordinates when inspecting small screens.
+    const windowBox=document.createElement('div'),zoomButton=document.createElement('button');
+    windowBox.className='scene-window';
+    canvas.replaceWith(windowBox);
+    windowBox.append(canvas);
+    const caption=query('.scene-caption');
+    zoomButton.type='button';
+    zoomButton.className='scene-zoom';
+    caption.append(zoomButton);
+    function magnify(on){
+      windowBox.classList.toggle('magnified',on);
+      zoomButton.textContent=on?'Fit view':'Zoom in';
+      caption.classList.toggle('zoomed',on);
+      if(on)windowBox.scrollLeft=(windowBox.scrollWidth-windowBox.clientWidth)/2;
+    }
+    magnify(false);
+    zoomButton.onclick=()=>magnify(!windowBox.classList.contains('magnified'));
+    function home(){magnify(false);progress=1;tilt=pitch0;yaw=0;animate();}
     reset.addEventListener('click',home);
     toggle.addEventListener('click',()=>full(panel,toggle,article.querySelector('h3').textContent));
     canvas.addEventListener('keydown',e=>{
@@ -1278,6 +1305,7 @@
     });
     canvas.addEventListener('pointerdown',e=>{
       if(!e.isPrimary||e.button!==0)return;
+      if(windowBox.classList.contains('magnified') && e.pointerType!=='mouse')return;
       pressed={x:e.clientX,y:e.clientY,tilt,yaw,id:e.pointerId,width:canvas.getBoundingClientRect().width};
       canvas.setPointerCapture(e.pointerId);
     });
@@ -1321,6 +1349,7 @@
       if(visible){scrollPose();animate();}
       else {cancelAnimationFrame(requestId);requestId=0;}
     },{rootMargin:'70px 0px'}).observe(canvas);
+    document.fonts.ready.then(()=>{resetInk=true;animate();});
     labs.push(animate);
   }
   document.querySelectorAll('[data-lab]').forEach(mount);
