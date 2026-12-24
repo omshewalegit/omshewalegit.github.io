@@ -165,7 +165,7 @@
 // Each optional exercise uses the visible simulator and its real sample state.
 (()=>{
  const challenges={
-  gatekeeper:['Protect a second tenant','Exhaust Atlas’s GET /orders quota. Switch to Banyan and send a successful request.','Banyan still has its own quota. Atlas reached its limit without blocking another tenant.'],
+  gatekeeper:['Protect a second tenant','Exhaust FoodFast’s GET /orders quota. Switch to QuickShop and send a successful request.','QuickShop still has its own quota. FoodFast reached its limit without blocking another tenant.'],
   mailcraft:['One message, two audiences','Try a Friendly draft for a teammate and a Formal draft for a client.','Both replies confirm the same meeting. The voice changes with the audience.'],
   lexguard:['Find the renewal risk','Which review stage tells you how serious the 90-day notice period is? Choose that stage.','The risk assessment flags the cost of an extra year. The summary explains how to avoid it.'],
   'nep-generate':['Move the lecture','Resolve the Room A clash without moving the two-hour practical. Pick a different time or a different room.','The lecture has a free room. The practical still has both Monday slots.'],
@@ -202,10 +202,10 @@
    const s=e.detail;
    switch(article.id){
     case 'gatekeeper':
-     if(s.outcome==='429'&&s.tenant==='Atlas'){
-      blocked=true;msg.textContent='Atlas is blocked. Select Banyan and send one GET /orders request.';
+     if(s.outcome==='429'&&s.tenant==='FoodFast'){
+      blocked=true;msg.textContent='FoodFast is blocked. Select QuickShop and send one GET /orders request.';
      }
-     done=blocked&&s.tenant==='Banyan'&&s.outcome==='pass';break;
+     done=blocked&&s.tenant==='QuickShop'&&s.outcome==='pass';break;
     case 'mailcraft':
      if(['Formal','Friendly'].includes(s.tone))seen.add(s.tone);
      if(seen.size===1)msg.textContent='One tone tried. Now select '+(seen.has('Formal')?'Friendly':'Formal')+' to compare.';

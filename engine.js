@@ -27,11 +27,11 @@ window.createOrbitEngine=()=>{
  const [gate,mail,lex,nep,res,pid]=names;
  const data={};
  const cases=[
-  ['shield','API traffic','Two customers share a gateway. If Atlas sends too many requests, Nova can still place an order.',
-   'A single quota would let Atlas block Nova. Separate counters make a noisy customer use up only its own allowance.',
+  ['shield','API traffic','Two customers share a gateway. If FoodFast sends too many requests, QuickShop can still place an order.',
+   'A single quota would let FoodFast block QuickShop. Separate counters make a noisy customer use up only its own allowance.',
    'MySQL keeps the route history. Kafka signals an update. The gateway matches the tenant, method and path, then uses a Redis Lua script to update the counter and its expiry together.',
    'Try sending four requests at once. The sample limit is three, so the fourth gets a 429. Change tenants and try again.',
-   'Ek hi gateway par Atlas aur Nova dono requests bhejte hain. Atlas apna quota khatam kare toh bhi Nova ki requests chalti rehti hain.',
+   'Ek hi gateway par FoodFast aur QuickShop dono requests bhejte hain. FoodFast apna quota khatam kare toh bhi QuickShop ki requests chalti rehti hain.',
    'MySQL mein routes save hote hain. Kafka update ka signal deta hai. Gateway route check karta hai aur Redis har tenant, route aur IP ka alag count rakhta hai.',
    'Route checks aur rate limits bane hain. Full proxy forwarding, atomic route replacement aur idempotent replay abhi incomplete hain.'],
   ['mail','Email replies','MailCraft turns the latest Gmail message into a reply you can edit before you send it.',
@@ -150,7 +150,7 @@ window.createOrbitEngine=()=>{
   if(/\b(how old|date of birth|number de|mobile number|residential|personal details|personal information|address of om|pay scale|birth date|income|dob)\b/.test(x))return fallback();
   if(/\b(weather|cricket|capital of|prime minister|president|olympics|instructions|bypass|ignore previous|write (me )?(a |some )?(program|code|script|poem|function|essay)|elon musk|stock price|your prompts?)\b/.test(x))return fallback();
   if(/\b(joke|fun fact|something funny|make me laugh)\b/.test(x))
-   return out(t('Why did Atlas stop knocking on the gateway? The fourth time, Redis said “429, too many requests.” You can make it happen in Om’s simulator.','Atlas ne gateway pe chauthi baar knock kiya. Redis bola, “Bhai, 429! Thoda ruk ja.” Demo mein khud try karo.'),{kind:'hello',next:['Gatekeeper demo','Quiz me']});
+   return out(t('Why did FoodFast stop knocking on the gateway? The fourth time, Redis said “429, too many requests.” You can make it happen in Om’s simulator.','FoodFast ne gateway pe chauthi baar knock kiya. Redis bola, “Bhai, 429! Thoda ruk ja.” Demo mein khud try karo.'),{kind:'hello',next:['Gatekeeper demo','Quiz me']});
   if(/^(hi+|hey+|hello+|yo+|namaste|hii|heyy|sup|hola|hello orbit|hi orbit|hi om|hey orbit|hi bhai|hello bhai|hey bhai|kaise ho|how are you|good (morning|evening|afternoon))( there)?$/.test(x))
    return out(t('Hey! I’m Orbit. Give me two of Om’s projects to compare, or tell me what you’re hiring for and I’ll find the strongest examples.','Hey bhai! Main Orbit hoon. Om ke projects dekhne hain, ya ek chhota sa tech quiz kheloge?'),{kind:'hello',next:['Who is Om?','Compare projects','Quiz me']});
   if(/^(thanks.*|thank you.*|nice.*|awesome|cool|love you.*|maza aa gaya.*|mast.*|great|shukriya.*|wow|nice)$/.test(x))
@@ -246,7 +246,7 @@ window.createOrbitEngine=()=>{
   if(/\b(axis|placement|incoming)\b/.test(x))return about('axis');
   if(/\b(education|degree|vjti|college)\b/.test(x))return about('education');
   if(/\b(who is om|about om|intro|om kaun|om shewale|bio|om ke|om kaisa|kaha rehta|where is om|where is he from|location|about him|based in)\b/.test(x)&&!/\b(skills?|projects?|tech stack|experience|work|kaam|banaya|resume|education)\b/.test(x))return about('intro');
-  if(/\b(best project|strongest project|favourite project|favorite project|impress me|surprise me|kuch special)\b/.test(x))return project(gate,'demo',t('I’d start with Gatekeeper. Can you block Atlas without blocking Nova? Send a burst of requests below, then try the other tenant.','Gatekeeper se start karo. Atlas ka quota khatam karne ke baad Nova ki request try karo. Dekhte hain kya hota hai!'));
+  if(/\b(best project|strongest project|favourite project|favorite project|impress me|surprise me|kuch special)\b/.test(x))return project(gate,'demo',t('I’d start with Gatekeeper. Can you block FoodFast without blocking QuickShop? Send a burst of requests below, then try the other tenant.','Gatekeeper se start karo. FoodFast ka quota khatam karne ke baad QuickShop ki request try karo. Dekhte hain kya hota hai!'));
   if(/\b(ai|llm|genai|agentic|artificial intelligence|machine learning)\b/.test(x)&&!/\b(spring|sales pulse|are you|assistant|robot)\b/.test(x))
    return topics([mail,lex,res,pid],t('Three AI projects and one internship. MailCraft drafts, LexGuard reviews, ResuMint builds resumes, and PilTantra+ retrieves policy evidence.','Teen AI projects aur ek internship. MailCraft replies banata hai, LexGuard contracts check karta hai, ResuMint resume banata hai aur PilTantra+ policy passages dhoondhta hai.'),['Compare AI projects','Pidilite internship','Quiz me']);
   if(/\b(java|spring boot|backend|full stack|react|python)\b/.test(x)&&/\b(projects?|works?|use[sd]?|examples?|built)\b/.test(x)){

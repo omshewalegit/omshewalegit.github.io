@@ -122,13 +122,13 @@
   const pad=el('div','orbit-traffic'),track=el('div','orbit-path');
   const state=el('div','orbit-decision'),tools=el('div','orbit-links');
   state.setAttribute('role','status');
-  const nodes=[['api','Atlas'],['shield','Gateway'],['db','Redis'],['check','Ready']].map(([sym,label])=>{
+  const nodes=[['api','FoodFast'],['shield','Gateway'],['db','Redis'],['check','Ready']].map(([sym,label])=>{
    const n=el('div');n.append(icon(sym),el('span','',label));return n;
   });
   track.append(...nodes);pad.append(track,state,tools);
   const status=(n,label)=>{nodes[n].lastChild.textContent=label;};
   const atlas=button('orbit-link hot','Send four',()=>play(false),'play');
-  const nova=button('orbit-link','Try Nova',()=>play(true),'arr');
+  const nova=button('orbit-link','Try QuickShop',()=>play(true),'arr');
   const reset=utility('rotateview','Reset request trace',init);
   tools.append(atlas,nova,reset);box.append(pad);
   let timer;
@@ -136,17 +136,17 @@
    clearTimeout(timer);
    track.removeAttribute('data-outcome');track.removeAttribute('data-step');
    atlas.disabled=false;nova.disabled=true;atlas.replaceChildren(icon('play'),'Send four');
-   status(0,'Atlas');status(2,'Redis');status(3,'Ready');
+   status(0,'FoodFast');status(2,'Redis');status(3,'Ready');
    nodes[3].firstChild.replaceWith(icon('check'));
    state.textContent='Sample window · 3 requests per tenant';
   }
   function play(second){
-   const who=second?'Nova':'Atlas';
+   const who=second?'QuickShop':'FoodFast';
    atlas.disabled=nova.disabled=true;
    status(0,who);status(2,'Redis');status(3,'Checking');
    track.removeAttribute('data-outcome');
    nodes[3].firstChild.replaceWith(icon('pulse'));
-   state.textContent=second?'Does Nova still have a request left?':'Checking four matching requests…';
+   state.textContent=second?'Does QuickShop still have a request left?':'Checking four matching requests…';
    let n=0;
    function advance(){
     if(!pad.isConnected)return;
@@ -156,7 +156,7 @@
     track.dataset.outcome=second?'ok':'block';
     nodes[3].firstChild.replaceWith(icon(second?'check':'x'));
     status(3,second?'Allowed':'429');
-    state.textContent=second?'Nova gets a fresh counter. Atlas is still limited.':'Atlas used all three. Request four is blocked. Now try Nova.';
+    state.textContent=second?'QuickShop gets a fresh counter. FoodFast is still limited.':'FoodFast used all three. Request four is blocked. Now try QuickShop.';
     nova.disabled=second;
     if(second)atlas.replaceChildren(icon('rotateview'),'Replay');
     atlas.disabled=!second;
@@ -239,7 +239,7 @@
  // A shared seed selects the same cases and answer order without publishing
  // the visitor's questions, name, choices or score.
  const deck=[
-  ['gatekeeper','Atlas hits its API limit. Nova shares the gateway. How do you keep Nova online?',['One global request counter','Counters keyed by tenant, route and IP','Pause every route for a minute'],1,'Each key has its own window. A burst from Atlas cannot drain Nova’s allowance.'],
+  ['gatekeeper','FoodFast hits its API limit. QuickShop shares the gateway. How do you keep QuickShop online?',['One global request counter','Counters keyed by tenant, route and IP','Pause every route for a minute'],1,'Each key has its own window. A burst from FoodFast cannot drain QuickShop’s allowance.'],
   ['lexguard','The simplifier fails after a risky clause is found. What should the reader see?',['A blank report','An invented plain-English summary','The original assessment and a warning'],2,'Keeping the assessment lets a reviewer inspect the evidence and see what is missing.'],
   ['resumint','What lets ResuMint switch layouts without asking you to enter your details again?',['One structured draft','A second AI request','Five saved PDFs'],0,'Each React template renders the same reviewed data.'],
   ['nep-generate','The room is empty, but the lecturer is teaching elsewhere. Can the solver place the class here?',['Yes, the room is free','No, it creates a faculty clash','Only if the room is bigger'],1,'Faculty, rooms and student groups must all be available. A free room is only one check.'],
